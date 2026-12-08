@@ -1,6 +1,19 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>SWE 539 Exam Kit</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Software Metrics | SWE 539</title>
+<meta name="claude:search" content="Study notes for a graduate software metrics course: object-oriented, cohesion, package, stability, complexity, size, test and smell-detection metrics with worked examples. Readers flip flashcards, filter them by topic and open answers to 62 practice questions. Clean glass-card layout with light and dark mode, like an exam revision kit or cheat sheet.">
+<meta name="description" content="KFUPM SWE 539 notes by Ahmed Abualrob: software metrics formulas (C&amp;K, Li, cohesion, package metrics), refactoring, measurement theory and GQM, with worked examples, flashcards, a cohesion calculator and practice questions.">
+<meta name="author" content="Ahmed Abualrob">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Software Metrics | SWE 539">
+<meta property="og:description" content="KFUPM SWE 539 notes by Ahmed Abualrob: software metrics formulas (C&amp;K, Li, cohesion, package metrics), refactoring, measurement theory and GQM, with worked examples, flashcards, a cohesion calculator and practice questions.">
+<meta property="og:url" content="https://ahmadrob.github.io/SWE-539-Exam-Kit/">
+<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0A0A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%23FAFAFA'%3E539%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Math&display=swap">
@@ -782,8 +795,23 @@ details[open] summary::before{content:"−"}
 .scale3{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:20px 0}
 .scale3 div{border:1px solid var(--gb-strong);border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--glass-strong);box-shadow:var(--shadow);font-size:.8rem;padding:10px;line-height:1.4}
 .scale3 b{font-size:1rem;font-weight:700;display:block;letter-spacing:-.02em}
-</style>
 
+.det{background:var(--glass-strong);border:1px solid var(--gb-strong);border-radius:var(--r-md);padding:18px 22px;margin:14px 0}
+.det .dn{font-weight:700;font-size:1.05rem;letter-spacing:-.02em;margin-bottom:4px}
+.det .gloss{font-size:.9rem;color:var(--muted);margin:6px 0}
+.logic{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.logic .cond{font:500 .8rem/1.3 'JetBrains Mono',monospace;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--d-blue) 14%,transparent);border:1px solid color-mix(in srgb,var(--d-blue) 40%,transparent)}
+.logic .op{font:700 .68rem/1 'JetBrains Mono',monospace;letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:var(--ink);color:var(--inv)}
+.logic .op.or{background:var(--d-amber);color:#1a1a1a}
+.logic .grp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 7px;border:1.5px dashed var(--line);border-radius:10px}
+.iso{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.iso>div{background:var(--glass-strong);border:1px solid var(--gb-strong);border-radius:var(--r-md);padding:12px 14px;font-size:.86rem;line-height:1.5;color:var(--muted)}
+.iso>div b{display:block;color:var(--ink);font-size:.95rem;margin-bottom:4px}
+.iso>div.new{border-color:var(--d-green);box-shadow:inset 3px 0 0 var(--d-green)}
+@media print{.det,.iso>div{break-inside:avoid}}
+</style>
+</head>
+<body>
 <!-- shared SVG defs -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -802,17 +830,18 @@ details[open] summary::before{content:"−"}
   <section class="hero-section">
     <div class="hero-content">
       <h1 class="text-fluid-xl" id="heroTitle">SWE 539<br>Metrics</h1>
-      <div class="glass-layer subtitle-glass">Software metrics: every formula, worked examples, flashcards and practice</div>
+      <div class="glass-layer subtitle-glass">Software metrics: every formula, worked examples, smell detection, quality models, flashcards and practice</div>
       <div class="contact-links mono">
         <a href="#wall">Start reading</a>
         <a href="#cards">Flashcards</a>
         <a href="#calc">Cohesion calculator</a>
         <a href="#practice">Practice questions</a>
+        <a href="SWE539-Cheat-Sheet.pdf" target="_blank" rel="noopener">Cheat sheet (PDF)</a>
       </div>
     </div>
   </section>
 
-  <nav class="glass-layer-strong index" id="index" aria-label="Sections"><a href="#wall" data-t="wall">Formulas</a><a href="#cards" data-t="cards">Flashcards</a><span class="sep"></span><a href="#oo" data-t="oo">OO metrics</a><a href="#cohesion" data-t="cohesion">Cohesion</a><a href="#pkg" data-t="pkg">Package</a><a href="#refac" data-t="refac">Refactoring</a><span class="sep"></span><a href="#ch1" data-t="ch1">Ch1</a><a href="#ch2" data-t="ch2">Ch2 Scales</a><a href="#ch3" data-t="ch3">Ch3 GQM</a><a href="#emp" data-t="emp">Empirical</a><span class="sep"></span><a href="#practice" data-t="practice">Practice</a><button id="theme" type="button" aria-label="Switch theme"></button></nav>
+  <nav class="glass-layer-strong index" id="index" aria-label="Sections"><a href="#wall" data-t="wall">Formulas</a><a href="#cards" data-t="cards">Flashcards</a><span class="sep"></span><a href="#oo" data-t="oo">OO metrics</a><a href="#cohesion" data-t="cohesion">Cohesion</a><a href="#pkg" data-t="pkg">Package</a><a href="#refac" data-t="refac">Refactoring</a><a href="#csm" data-t="csm">Stability</a><a href="#cx" data-t="cx">Complexity</a><a href="#size" data-t="size">Size</a><a href="#test" data-t="test">Testing</a><a href="#detect" data-t="detect">Smells</a><span class="sep"></span><a href="#ch1" data-t="ch1">Ch1</a><a href="#ch2" data-t="ch2">Ch2 Scales</a><a href="#ch3" data-t="ch3">Ch3 GQM</a><a href="#emp" data-t="emp">Empirical</a><a href="#struct" data-t="struct">Structure</a><a href="#ext" data-t="ext">Quality</a><a href="#valid" data-t="valid">Validation</a><a href="#data" data-t="data">Data</a><a href="#llm" data-t="llm">LLMs</a><span class="sep"></span><a href="#practice" data-t="practice">Practice</a><button id="theme" type="button" aria-label="Switch theme"></button></nav>
 
 <main>
 <!-- ============ FORMULA WALL ============ -->
@@ -836,7 +865,7 @@ details[open] summary::before{content:"−"}
       <tr><td><b>CC</b> (Bonja &amp; Kidanmariam)</td><td>Σ Sim(mᵢ,mⱼ) / total pairs, Sim = |Iᵢ ∩ Iⱼ| / |Iᵢ ∪ Iⱼ|</td><td class="yes">high</td></tr>
       <tr><td><b>NAC</b> (Li)</td><td>Number of <b>all</b> ancestor classes</td><td>—</td></tr>
       <tr><td><b>NDC</b> (Li)</td><td>Number of <b>all</b> descendant classes</td><td>—</td></tr>
-      <tr><td><b>NLM</b> (Li)</td><td>Number of local methods (unit: method)</td><td>—</td></tr>
+      <tr><td><b>NLM</b> (Li)</td><td>Number of local methods accessible from outside the class (unit: method)</td><td>—</td></tr>
       <tr><td><b>CMC</b> (Li)</td><td>Σ internal complexity of local methods (unit = complexity unit)</td><td>—</td></tr>
       <tr><td><b>CTA</b> = DAC (Li)</td><td># classes used as types in the class's <b>attribute declarations</b></td><td class="no">low</td></tr>
       <tr><td><b>CTM</b> = MPC (Li)</td><td># <b>different</b> messages sent to other classes (ignore objects created locally)</td><td class="no">low</td></tr>
@@ -849,6 +878,28 @@ details[open] summary::before{content:"−"}
     </tbody>
   </table></div>
   <div class="tip"><b>Direction memory hook:</b> anything named <b>“Lack of …”</b> (LCOM*) is bad when high. Coh, TCC, LCC, CC are cohesion, so high is good. Always <b>LCC ≥ TCC</b>.</div>
+
+  <h3>New formulas: stability, complexity, size, testing, quality</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Metric</th><th>Rule / formula</th><th>Good when</th></tr></thead>
+    <tbody>
+      <tr><td><b>Stab</b> per property</td><td>number unchanged / maximum possible change (max taken from version i; additions ignored)</td><td class="yes">high</td></tr>
+      <tr><td><b>Class stability</b> (CSM)</td><td>sum of the 8 property stabilities / 8</td><td class="yes">high (0–1)</td></tr>
+      <tr><td><b>Cyclomatic V(g)</b></td><td>e − n + 2 = bd + 1 = linearly independent paths = min. tests</td><td class="no">low (≤ 10)</td></tr>
+      <tr><td><b>LOC</b></td><td>NCLOC + CLOC (blank lines in neither). Comment density = CLOC / LOC</td><td>—</td></tr>
+      <tr><td><b>Size additivity</b></td><td>size(M1 ∪ M2) = size(M1) + size(M2) − size(M1 ∩ M2)</td><td>—</td></tr>
+      <tr><td><b>UFC</b></td><td>Σ (items × weight). Weights S/A/C: input 3/4/6 · output 4/5/7 · inquiry 3/4/6 · ext. file 7/10/15 · int. file 5/7/10</td><td>—</td></tr>
+      <tr><td><b>TCF</b></td><td>0.65 + 0.01 Σ F<sub>i</sub>, 14 factors rated 0–5 → range 0.65–1.35</td><td>—</td></tr>
+      <tr><td><b>FP</b></td><td>UFC × TCF</td><td>—</td></tr>
+      <tr><td><b>Test cases N</b></td><td>min( time × staff / time per test , budget / cost per test )</td><td>—</td></tr>
+      <tr><td><b>Coverage</b></td><td>statement S<sub>t</sub>/S<sub>p</sub> · branch n<sub>bt</sub>/n<sub>b</sub> · component · GUI (tested / total × 100%)</td><td class="yes">high</td></tr>
+      <tr><td><b>Test rates</b></td><td>pass, fail, pending = count / total test cases</td><td>—</td></tr>
+      <tr><td><b>Recall · Precision</b></td><td>true found / all true · true found / all reported</td><td class="yes">high</td></tr>
+      <tr><td><b>McCall completeness</b></td><td>(yes<sub>R</sub>/6 + yes<sub>D</sub>/8 + yes<sub>I</sub>/8) / 3; correctness = (completeness + traceability + consistency) / 3</td><td class="yes">high</td></tr>
+      <tr><td><b>Defect density</b></td><td>known defects / product size (not a rate: a rate is per unit of time)</td><td class="no">low</td></tr>
+      <tr><td><b>Structure: disjoint modules</b></td><td>complexity = <b>sum</b> · length = <b>max</b> · coupling = sum · cohesion ≤ max</td><td>—</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- ============ FLASHCARDS ============ -->
@@ -858,7 +909,7 @@ details[open] summary::before{content:"−"}
       <label for="fc-filter">Topic
         <select id="fc-filter">
           <option value="all">All topics</option><option value="OO">OO metrics</option><option value="Cohesion">Cohesion</option>
-          <option value="Package">Package</option><option value="Refactoring">Refactoring</option><option value="Theory">Theory (Ch1–3, Empirical)</option>
+          <option value="Package">Package</option><option value="Refactoring">Refactoring</option><option value="Stability">Class stability</option><option value="Complexity">Complexity</option><option value="Size">Size</option><option value="Testing">Testing</option><option value="Detection">Smell detection</option><option value="Quality">External quality</option><option value="Theory">Theory and validation</option>
         </select></label>
       <label for="fc-review"><input type="checkbox" id="fc-review"> Only cards to review</label>
       <span id="fc-count" aria-live="polite"></span>
@@ -1540,6 +1591,424 @@ details[open] summary::before{content:"−"}
 </section>
 
 <!-- ============ CH1 ============ -->
+
+<!-- ============ CLASS STABILITY ============ -->
+<section class="section" id="csm"><div class="sec-head"><h2 class="text-fluid-md">OO class stability (CSM) <span class="prio">formula</span></h2><p>How much of a class stays the same from version i to version i+1. Eight class properties, each scored from 0 to 1.</p><p class="src">Alshayeb, Naji, Elish &amp; Al-Ghamdi (2011)</p></div>
+  <h3>Earlier class-stability measures</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>A class is stable when…</th></tr></thead><tbody>
+    <tr><td><b>CII</b>, Class Implementation Instability (Li et al.)</td><td>Measures evolutionary change in the implementation: the percentage of LOC in design N that is affected by changes in design N+1</td></tr>
+    <tr><td><b>Grosser</b></td><td>its <b>interface</b> stays unchanged between versions</td></tr>
+    <tr><td><b>Daniel et al.</b></td><td>its <b>NOM</b> (number of methods) stays the same; one method added or removed means it changed</td></tr>
+  </tbody></table></div>
+
+  <div class="two">
+    <div>
+      <h4>The 8 stability factors (class properties)</h4>
+      <div class="flow">
+        <div>Class access-level</div><div>Class interface name</div><div>Inherited class name</div><div>Class variable</div>
+        <div>Class variable access-level</div><div>Method signature</div><div>Method access-level</div><div>Method body</div>
+      </div>
+    </div>
+    <div>
+      <h4>4 change types (version i → i+1)</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td>Addition</td><td>did not exist in i, exists in i+1</td></tr>
+        <tr><td>Deletion</td><td>existed in i, removed in i+1</td></tr>
+        <tr><td>Modification</td><td>existed in i, changed in i+1</td></tr>
+        <tr><td><b>Unchanged</b></td><td>existed in i, not changed in i+1 → <b>+1</b></td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <div class="f-card">
+    <div class="name">Class Stability Metric <span class="dir up">↑ stable</span></div>
+    <div class="formula"><math display="block"><msub><mtext>Stab</mtext><mtext>property</mtext></msub><mo>=</mo><mfrac><mtext>number unchanged</mtext><mtext>maximum possible change</mtext></mfrac></math></div>
+    <div class="formula"><math display="block"><msub><mtext>Stability</mtext><mtext>CLASS</mtext></msub><mo>=</mo><mfrac><mrow><msub><mtext>Stab</mtext><mtext>ClassAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Interface</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Inhr</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Var</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>VarAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Mthd</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>MthdAL</mtext></msub><mo>+</mo><msub><mtext>Stab</mtext><mtext>Body</mtext></msub></mrow><msub><mtext>properties</mtext><mtext>CLASS</mtext></msub></mfrac></math></div>
+    <p>A property counts as <b>unchanged</b> only if it was <b>not modified and not deleted</b>. Additions in version i+1 do not change the score, because the maximum comes from version i. With all 8 properties present, divide by <b>8</b>. Range 0 (all changed) to 1 (nothing changed).</p>
+  </div>
+
+  <div class="tbl-wrap"><table><thead><tr><th>Property</th><th>Maximum possible change (from version i)</th><th>Unchanged when…</th></tr></thead><tbody>
+    <tr><td>Class access-level</td><td>1 (one per class)</td><td>class access-level not modified or deleted</td></tr>
+    <tr><td>Class interface name</td><td># interfaces in version i</td><td>interface name not modified or deleted</td></tr>
+    <tr><td>Inherited class name</td><td># inherited class names (always 1 in Java: no multiple inheritance)</td><td>inherited class name not modified or deleted</td></tr>
+    <tr><td>Class variable</td><td># class variables in version i</td><td>variable not modified or deleted</td></tr>
+    <tr><td>Class variable access-level</td><td># class variables in version i</td><td>variable's access-level not modified or deleted</td></tr>
+    <tr><td>Method signature</td><td># methods in version i</td><td>signature not modified or deleted</td></tr>
+    <tr><td>Method access-level</td><td># methods in version i</td><td>method access-level not modified or deleted</td></tr>
+    <tr><td>Method body</td><td># methods in version i</td><td>both the number of lines <b>and</b> the contents are the same</td></tr>
+  </tbody></table></div>
+
+  <h3>Worked example: JPanel, version i → i+1</h3>
+  <div class="ba">
+    <div><div class="lab">Version i</div><pre><span class="k">public class</span> JPanel <span class="k">extends</span> JComponent
+    <span class="k">implements</span> Accessible, <span class="hi">RootPaneContainer</span> {
+  <span class="k">private</span> String uiClassID = <span class="n">"PanelUI"</span>;
+  <span class="hi"><span class="k">private</span></span> String defaultLayout = <span class="n">"UI"</span>;
+  <span class="k">protected boolean</span> rootPaneCheckingEnabled = <span class="k">false</span>;
+  <span class="k">public</span> JPanel(LayoutManager layout, <span class="k">boolean</span> isDoubleBuffered) {
+    setLayout(layout);
+    <span class="hi">setOpaque(true);</span>
+    updateUI();
+  }
+  <span class="k">public</span> JPanel(LayoutManager layout) {
+    <span class="k">this</span>(layout, <span class="k">true</span>);
+  }
+  <span class="hi"><span class="k">public void</span> updateUI()</span> {
+    <span class="hi">setUI((PanelUI)UIManager.getUI(this));</span>
+  }
+}</pre></div>
+    <div><div class="lab">Version i+1</div><pre><span class="k">public class</span> JPanel <span class="k">extends</span> JComponent
+    <span class="k">implements</span> Accessible {
+  <span class="k">private</span> String uiClassID = <span class="n">"PanelUI"</span>;
+  <span class="hi"><span class="k">public</span></span> String defaultLayout = <span class="n">"UI"</span>;
+  <span class="k">protected boolean</span> rootPaneCheckingEnabled = <span class="k">false</span>;
+  <span class="k">public</span> JPanel(LayoutManager layout, <span class="k">boolean</span> isDoubleBuffered) {
+    setLayout(layout);
+    <span class="hi">setUIProperty("opaque", Boolean.TRUE);</span>
+    updateUI();
+  }
+  <span class="k">public</span> JPanel(LayoutManager layout) {
+    <span class="k">this</span>(layout, <span class="k">true</span>);
+  }
+  <span class="hi"><span class="k">private void</span> updateUI(<span class="k">boolean</span> UF)</span> {
+    <span class="hi">setUI((PanelUI)UIManager.getUI());</span>
+  }
+}</pre></div>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Property</th><th class="c">Max</th><th class="c">Unchanged</th><th class="c">Stability</th><th>Why</th></tr></thead><tbody>
+    <tr><td>Class access-level</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td>still public</td></tr>
+    <tr><td>Class interface name</td><td class="c">2</td><td class="c">1</td><td class="c">0.5</td><td>RootPaneContainer deleted</td></tr>
+    <tr><td>Inherited class name</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td>still extends JComponent</td></tr>
+    <tr><td>Class variable</td><td class="c">3</td><td class="c">3</td><td class="c">1</td><td>no variable modified or deleted</td></tr>
+    <tr><td>Class variable access-level</td><td class="c">3</td><td class="c">2</td><td class="c">0.66</td><td>defaultLayout private → public</td></tr>
+    <tr><td>Method signature</td><td class="c">3</td><td class="c">2</td><td class="c">0.66</td><td>updateUI() → updateUI(boolean)</td></tr>
+    <tr><td>Method access-level</td><td class="c">3</td><td class="c">2</td><td class="c">0.66</td><td>updateUI public → private</td></tr>
+    <tr><td>Method body</td><td class="c">3</td><td class="c">1</td><td class="c">0.33</td><td>only the second constructor is unchanged</td></tr>
+  </tbody></table></div>
+  <p>Total = 5.81 → <b>Stability = 5.81 / 8 = 0.726</b>.</p>
+  <div class="trap"><p>The value 0.726 uses 2/3 written as 0.66 and 1/3 as 0.33. With exact fractions the total is 5.83 and the stability is <b>0.729</b>. Show your fractions in the exam, then round once at the end.</p></div>
+
+  <h3>Validation of CSM</h3>
+  <div class="two">
+    <div>
+      <h4>Theoretical: Kitchenham et al. properties</h4>
+      <p>For classes C1 and C2 between releases i and j: let a<sub>k</sub> be the items of property k and b<sub>k</sub> the unchanged ones, so Stability = (b<sub>1</sub>/a<sub>1</sub> + … + b<sub>8</sub>/a<sub>8</sub>) / 8.</p>
+      <ul>
+        <li><b>Distinguishability</b>: different ratio sums → Stability(C1) ≠ Stability(C2).</li>
+        <li><b>Representation condition</b>: larger ratio sum → Stability(C1) &gt; Stability(C2).</li>
+        <li><b>Equivalence of units</b>: one more unchanged item adds a fixed amount: Stability(C2) = Stability(C1) + 1 / ((a<sub>1</sub> + … + a<sub>n</sub>) · 8).</li>
+        <li><b>Possible equal values</b>: same a and b → Stability(C1) = Stability(C2).</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Empirical</h4>
+      <p><b>H0</b>: CSM is not correlated to maintenance effort (total hours spent on each class for new design, error fixing or refactoring).<br><b>H1</b>: CSM is correlated to maintenance effort.</p>
+      <p>Result: plotting maintenance effort (hours) against stability shows a falling trend: <b>more stable classes needed less maintenance effort</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPLEXITY ============ -->
+<section class="section" id="cx"><div class="sec-head"><h2 class="text-fluid-md">Measuring complexity <span class="prio">formula</span></h2><p>Cyclomatic complexity, its risk bands, Halstead, information flow and the maintainability index.</p><p class="src">Laird &amp; Brennan (2006)</p></div>
+  <p><b>Why measure complexity:</b> to predict and understand what causes more defects and lower productivity. The hypothesis is that more complex code is harder to understand, so it is harder to debug and maintain, which means more defects and lower productivity. Complexity metrics point at designs and code to simplify (refactor) or, if not, to test more.</p>
+  <p><b>Structural complexity</b> looks at the design and structure of the software. Simple design means modularity (loose coupling, tight cohesion), simple control flows and simple interfaces.</p>
+  <p><b>Size as a complexity measure:</b> usually LOC or function points. As a system grows, defects grow roughly <b>linearly</b> with size.</p>
+
+  <div class="f-card">
+    <div class="name">Cyclomatic complexity, CC = V(g) (McCabe) <span class="dir down">↓ good</span></div>
+    <div class="formula"><math display="block"><mi>V</mi><mo>(</mo><mi>g</mi><mo>)</mo><mo>=</mo><mi>e</mi><mo>−</mo><mi>n</mi><mo>+</mo><mn>2</mn><mspace width="1.4em"/><mi>V</mi><mo>(</mo><mi>g</mi><mo>)</mo><mo>=</mo><mi>bd</mi><mo>+</mo><mn>1</mn></math></div>
+    <p>g = control graph of the module, e = edges, n = nodes, bd = binary decisions. Both ways give the same value. V(g) = number of <b>linearly independent paths</b> = the <b>minimum number of tests</b> needed to execute every executable statement. Designed to show a module's testability and understandability: more paths → more complex.</p>
+  </div>
+  <div class="two">
+    <figure><div class="fig-scroll"><svg viewBox="0 0 420 200" role="img" aria-label="Three control flow graphs A, B and C">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M53.4 30.8 L37.2 52.4" marker-end="url(#arr)"/><path d="M66.6 30.8 L82.8 52.4" marker-end="url(#arr)"/><path d="M36.6 70.8 L52.8 92.4" marker-end="url(#arr)"/><path d="M83.4 70.8 L67.2 92.4" marker-end="url(#arr)"/><path d="M60.0 113.0 L60.0 130.0" marker-end="url(#arr)"/><path d="M193.4 30.8 L177.2 52.4" marker-end="url(#arr)"/><path d="M206.6 30.8 L222.8 52.4" marker-end="url(#arr)"/><path d="M176.6 70.8 L192.8 92.4" marker-end="url(#arr)"/><path d="M223.4 70.8 L207.2 92.4" marker-end="url(#arr)"/><path d="M200.0 113.0 L200.0 130.0" marker-end="url(#arr)"/><path d="M200.0 33.0 L200.0 90.0" marker-end="url(#arr)"/><path d="M333.4 30.8 L317.2 52.4" marker-end="url(#arr)"/><path d="M346.6 30.8 L362.8 52.4" marker-end="url(#arr)"/><path d="M316.6 70.8 L332.8 92.4" marker-end="url(#arr)"/><path d="M363.4 70.8 L347.2 92.4" marker-end="url(#arr)"/><path d="M340.0 113.0 L340.0 130.0" marker-end="url(#arr)"/><path d="M381 62 H394 V22 H352" marker-end="url(#arr)"/></g><circle cx="60" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="30" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="90" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="60" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="60" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="200" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="170" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="230" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="200" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="200" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="340" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="310" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="370" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="340" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="340" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/>
+  <g font-size="13" text-anchor="middle"><text x="60" y="172" font-weight="700">A</text><text x="200" y="172" font-weight="700">B</text><text x="340" y="172" font-weight="700">C</text>
+  <text x="60" y="191">e=5, n=5 → 2</text><text x="200" y="191">e=6, n=5 → 3</text><text x="340" y="191">e=6, n=5 → 3</text></g></svg></div><figcaption>A: two branches that join. B: the same plus a direct edge from the top to the join. C: the same as A plus a loop back to the top. By decisions: A = 1 + 1 = 2, B = 2 + 1 = 3, C = 2 + 1 = 3.</figcaption></figure>
+    <figure><svg viewBox="0 0 280 210" role="img" aria-label="Flow graph with 9 nodes and 10 edges" style="max-width:340px;display:block;margin:0 auto">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M31.0 90.0 L58.0 90.0" marker-end="url(#arr)"/><path d="M81.0 90.0 L113.0 90.0" marker-end="url(#arr)"/><path d="M134.8 84.9 L239.4 30.5" marker-end="url(#arr)"/><path d="M136.0 90.0 L173.0 90.0" marker-end="url(#arr)"/><path d="M195.0 94.7 L234.1 112.9" marker-end="url(#arr)"/><path d="M241.6 128.5 L231.7 158.6" marker-end="url(#arr)"/><path d="M217.4 173.0 L176.5 184.7" marker-end="url(#arr)"/><path d="M182.8 100.8 L167.4 176.2" marker-end="url(#arr)"/><path d="M156.1 181.6 L121.8 157.0" marker-end="url(#arr)"/><path d="M114.3 139.2 L122.5 101.7" marker-end="url(#arr)"/></g><circle cx="20" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="70" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="125" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="250" cy="25" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="185" cy="90" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="245" cy="118" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="228" cy="170" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="165" cy="188" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><circle cx="112" cy="150" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/>
+  <g font-size="11"><text x="96" y="66">decision</text><text x="199" y="80">decision</text></g></svg><figcaption>Example 2: n = 9 nodes, e = 10 edges → V(g) = 10 − 9 + 2 = <b>3</b>. Check: 2 decision nodes → 2 + 1 = 3.</figcaption></figure>
+  </div>
+  <h4>Example 3: count decisions in code</h4>
+  <div class="two">
+<pre><span class="c">/* strncat: appends up to count characters
+   from src to dest, then a null character */</span>
+<span class="k">char</span> *strncat(<span class="k">char</span> *dest, <span class="k">const char</span> *src, size_t count) {
+  <span class="k">char</span> *temp = dest;
+  <span class="hi"><span class="k">if</span> (count)</span> {
+    <span class="hi"><span class="k">while</span> (*dest)</span>
+      dest++;
+    <span class="hi"><span class="k">while</span> ((*dest++ = *src++))</span> {
+      <span class="hi"><span class="k">if</span> (--count == 0)</span> {
+        *dest = <span class="n">'\0'</span>;
+        <span class="k">break</span>;
+      }
+    }
+  }
+  <span class="k">return</span> temp;
+}</pre>
+    <div><p>Each <code>if</code> and each <code>while</code> is one binary decision: 2 ifs + 2 whiles = 4.</p><p><b>V(strncat) = 4 + 1 = 5.</b></p><div class="tip"><p>Counting decisions is the fastest way in code. Use e − n + 2 when you are given a graph.</p></div></div>
+  </div>
+  <div class="two">
+    <div class="tbl-wrap"><table><thead><tr><th>CC</th><th>Type of procedure</th><th>Risk</th></tr></thead><tbody>
+      <tr><td>1–4</td><td>simple</td><td>low</td></tr>
+      <tr><td>5–10</td><td>well-structured and stable</td><td>low</td></tr>
+      <tr><td>11–20</td><td>more complex</td><td>moderate</td></tr>
+      <tr><td>21–50</td><td>complex, worrisome</td><td>high</td></tr>
+      <tr><td>&gt; 50</td><td>error-prone, extremely troublesome, untestable</td><td>very high</td></tr>
+    </tbody></table></div>
+    <div class="tbl-wrap"><table><thead><tr><th>CC</th><th>Bad fix probability</th></tr></thead><tbody>
+      <tr><td>1–10</td><td>5%</td></tr>
+      <tr><td>20–30</td><td>20%</td></tr>
+      <tr><td>&gt; 50</td><td>40%</td></tr>
+      <tr><td>approaching 100</td><td>60%</td></tr>
+    </tbody></table></div>
+  </div>
+  <p><b>Bad fix probability</b> = the chance of inserting a new defect while fixing another one. <b>CC is useful to:</b> find overly complex code that needs detailed design inspection · find simple code that needs no inspection · estimate maintenance effort, find troublesome code, and estimate testing effort.</p>
+
+  <div class="two">
+    <div class="f-card">
+      <div class="name">Halstead's metrics</div>
+      <p>A program is a sequence of <b>tokens</b>, each an operand or an operator.</p>
+      <ul><li><b>Operands</b>: tokens with a value: variables, constants, strings.</li><li><b>Operators</b>: everything else: commas, parentheses, arithmetic operators and so on.</li></ul>
+    </div>
+    <div class="f-card">
+      <div class="name">Information flow metrics</div>
+      <p>Measure the information flowing into and out of a module, using some combination of <b>fan-in</b> (local flows into the module), <b>fan-out</b> (local flows out of it) and <b>length</b>. Definitions vary between versions of the metric.</p>
+      <p>High information flow means lack of cohesion, which causes higher complexity. A procedure with high information complexity may have more than one function, be a choke point (too much traffic), have excessive functional complexity, and be a good candidate for redesign or extensive testing.</p>
+    </div>
+  </div>
+  <div class="f-card">
+    <div class="name">Maintainability Index (MI)</div>
+    <p>A composite system-level metric built from <b>lines of code, Halstead's metrics and cyclomatic complexity</b>. Its purpose: a programmer maintaining code can see whether their changes improve or reduce maintainability. Studies show MI agrees with experts on which modules and systems are more or less maintainable, so it points at redesign targets.</p>
+  </div>
+  <p class="view">Summary: structural metrics help judge or predict defect proneness, productivity and maintainability. Many other metrics are unclear as single indicators but very useful in combination.</p>
+</section>
+
+<!-- ============ SIZE ============ -->
+<section class="section" id="size"><div class="sec-head"><h2 class="text-fluid-md">Measuring size <span class="prio">formula</span></h2><p>Code size, design size, specification size and functional size (function points).</p><p class="src">Measuring internal product attributes: size</p></div>
+  <p><b>Size</b> only tells how much of an entity we have. It is an <b>internal</b> attribute, measured statically without running the system. Size alone cannot show external attributes: <b>effort</b> (ignores redundancy and complexity), <b>productivity</b> (ignores true functionality and effort), <b>cost</b> (ignores complexity and reuse). Rejecting size measures for that reason misunderstands measurement: they are still very useful. Analogy: height alone predicts bumping your head on a door, but not lifting a heavy box; height plus weight shows obesity, but not running speed or intelligence.</p>
+  <div class="f-card">
+    <div class="name">Properties of any valid size measure (Briand, Morasco &amp; Basili)</div>
+    <div class="flow"><div><b>Nonnegativity</b>: every system has size ≥ 0</div><div><b>Null value</b>: a system with no elements has size 0</div><div><b>Additivity</b>: size(M1 ∪ M2) = size(M1) + size(M2) − size(M1 ∩ M2)</div></div>
+  </div>
+  <p><b>Uses of size:</b> specification size predicts design size, which predicts code size · design and code size give test effort and the effort to add features · size shows the amount of reuse · the length of early products indicates the effort for later ones.</p>
+
+  <h3>Code size: lines of code</h3>
+  <p>Some lines differ from others: blank lines and comments help readability but take less effort than hard code. Any LOC rule must say how it handles <b>blank lines, comment lines, data declarations, and lines with several instructions</b>. Different rules can differ by a factor of 5 (Jones).</p>
+  <div class="two">
+    <div class="f-card">
+      <div class="name">NCLOC, CLOC and LOC</div>
+      <p><b>NCLOC</b> (non-commented lines, also called ELOC, effective lines of code) = any line that is <b>not a comment and not blank</b>, whatever it holds: headers, declarations, executable and non-executable statements (Conte et al.). HP counts non-commented source statements the same way.</p>
+      <div class="formula"><math display="block"><mtext>LOC</mtext><mo>=</mo><mtext>NCLOC</mtext><mo>+</mo><mtext>CLOC</mtext><mspace width="1.4em"/><mtext>comment density</mtext><mo>=</mo><mfrac><mtext>CLOC</mtext><mtext>LOC</mtext></mfrac></math></div>
+      <p>Comment density is an <b>indirect</b> measure. NCLOC alone is not a valid measure of <b>total</b> size; it measures uncommented size.</p>
+    </div>
+    <div>
+      <p><b>NCLOC is good for</b> comparing subsystems, components and languages, and tracking growth over time. Dropping comments loses information about storage needs and print-out pages.</p>
+      <p><b>Length depends on its use.</b> Testing → count executable statements only. Between projects: largest/smallest/average project (capability), productivity (staff), trends (is productivity improving?). Within a team: module length (maintainability), does length affect faults (reliability)?</p>
+      <p><b>Other code size measures:</b> bytes of storage for the program text · number of characters (CHAR).</p>
+    </div>
+  </div>
+  <h4>Example: one Ada program, six valid counts</h4>
+  <div class="tbl-wrap"><table><thead><tr><th class="c">Count</th><th>Counting rule</th></tr></thead><tbody>
+    <tr><td class="c">30</td><td>physical lines, including blank lines</td></tr>
+    <tr><td class="c">24</td><td>all lines except blank lines and comments</td></tr>
+    <tr><td class="c">20</td><td>all statements except comments (a multi-line statement counts once)</td></tr>
+    <tr><td class="c">17</td><td>all lines except blank lines, comments, declarations and headings</td></tr>
+    <tr><td class="c">13</td><td>all statements except blank lines, comments, declarations and headings</td></tr>
+    <tr><td class="c">6</td><td>only executable statements, not including exception conditions</td></tr>
+  </tbody></table></div>
+  <p>Most to least compact: 30 : 6 = 5 : 1. The issue is choosing rules so that comparisons are valid.</p>
+
+  <h3>Design size and specification size</h3>
+  <div class="two">
+    <div>
+      <p>Count <b>design elements</b>, not lines. What you count depends on the design method, artifacts and abstraction level.</p>
+      <ul>
+        <li><b>Procedural design:</b> number of procedures and functions at the lowest level · size of their interfaces (number of arguments) · at higher levels, packages and subsystems (sized by their functions and procedures), e.g. from the APIs.</li>
+        <li><b>OO design</b> adds objects, classes, interfaces, operations, methods, associations, inheritance and design patterns: packages (sub-packages, classes, interfaces or abstract classes) · patterns (number used; classes playing roles in each) · classes (public methods, attributes) · methods (parameters, overloaded versions).</li>
+      </ul>
+    </div>
+    <div>
+      <p>Requirements mix text and diagrams, so one size measure is hard. Countable atomic elements:</p>
+      <ul>
+        <li>Use case diagrams: use cases · each use case: scenarios</li>
+        <li>Domain model (UML class diagram): classes, abstract classes, interfaces, roles</li>
+        <li>UML OCL: OCL expressions, clauses</li>
+        <li>Data-flow diagrams: processes (bubbles), external entities (boxes), data stores (lines), data flows (arcs)</li>
+        <li>Algebraic specifications: sorts, functions, operations, axioms</li>
+        <li>Z specifications: lines in type declarations or (non-conjunctive) predicates</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Functional size: Albrecht's function points</h3>
+  <p>Program size can mislead; <b>functionality</b> is a better size measure, and it can be estimated early from specifications. Two popular approaches: <b>Albrecht's function points</b> and <b>COCOMO II</b>. Both measure the specification and can be reapplied later to refine estimates.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>Item type</th><th>Meaning</th><th class="c">Simple</th><th class="c">Average</th><th class="c">Complex</th></tr></thead><tbody>
+    <tr><td>External inputs</td><td>user-provided items with distinct application data (file names, menu selections)</td><td class="c">3</td><td class="c">4</td><td class="c">6</td></tr>
+    <tr><td>External outputs</td><td>items given to the user (reports, messages)</td><td class="c">4</td><td class="c">5</td><td class="c">7</td></tr>
+    <tr><td>External inquiries</td><td>interactive inputs that need a response (queries)</td><td class="c">3</td><td class="c">4</td><td class="c">6</td></tr>
+    <tr><td>External files</td><td>machine-readable interfaces to other systems</td><td class="c">7</td><td class="c">10</td><td class="c">15</td></tr>
+    <tr><td>Internal files</td><td>logical master files in the system</td><td class="c">5</td><td class="c">7</td><td class="c">10</td></tr>
+  </tbody></table></div>
+  <div class="two">
+    <div class="f-card">
+      <div class="name">UFC, TCF and FP</div>
+      <div class="formula"><math display="block"><mtext>UFC</mtext><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>15</mn></munderover><mo>(</mo><msub><mtext>number of items of variety</mtext><mi>i</mi></msub><mo>×</mo><msub><mtext>weight</mtext><mi>i</mi></msub><mo>)</mo></math></div>
+      <div class="formula"><math display="block"><mtext>TCF</mtext><mo>=</mo><mn>0.65</mn><mo>+</mo><mn>0.01</mn><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>14</mn></munderover><msub><mi>F</mi><mi>i</mi></msub><mspace width="1.4em"/><mtext>FP</mtext><mo>=</mo><mtext>UFC</mtext><mo>×</mo><mtext>TCF</mtext></math></div>
+      <p>15 varieties = 5 item types × 3 complexity levels. Each item gets a <b>subjective</b> ordinal rating (simple, average, complex). Each F<sub>i</sub> is rated 0 (irrelevant) to 5 (essential), 3 = average. TCF ranges from <b>0.65</b> (all 0) to <b>1.35</b> (all 5).</p>
+    </div>
+    <div class="tbl-wrap"><table><thead><tr><th>Technical factor (odd)</th><th>Technical factor (even)</th></tr></thead><tbody>
+      <tr><td>F1 reliable back-up and recovery</td><td>F2 data communications</td></tr>
+      <tr><td>F3 distributed functions</td><td>F4 performance</td></tr>
+      <tr><td>F5 heavily used configuration</td><td>F6 on-line data entry</td></tr>
+      <tr><td>F7 operational ease</td><td>F8 on-line update</td></tr>
+      <tr><td>F9 complex interface</td><td>F10 complex processing</td></tr>
+      <tr><td>F11 reusability</td><td>F12 installation ease</td></tr>
+      <tr><td>F13 multiple sites</td><td>F14 facilitate change</td></tr>
+    </tbody></table></div>
+  </div>
+  <h4>Worked example: spelling checker</h4>
+  <figure><div class="fig-scroll"><svg viewBox="0 0 600 300" role="img" aria-label="Spelling checker with its five groups of function point items"><g stroke="var(--ink)" stroke-width="1.6" fill="none"><path d="M204 50 L232 124"/><path d="M396 50 L368 124"/><path d="M204 240 L232 152"/><path d="M396 240 L368 152"/><path d="M300 226 V160"/></g><rect x="8" y="14" width="196" height="54" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="18" y="31" font-size="12" font-weight="700">A · External inputs (2)</text><text x="18" y="48" font-size="11.5">document filename</text><text x="18" y="64" font-size="11.5">personal dictionary name</text><rect x="396" y="8" width="196" height="70" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="406" y="25" font-size="12" font-weight="700">B · External outputs (3)</text><text x="406" y="42" font-size="11.5">misspelled-word report</text><text x="406" y="58" font-size="11.5">words-processed message</text><text x="406" y="74" font-size="11.5">errors-so-far message</text><rect x="8" y="206" width="196" height="54" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="18" y="223" font-size="12" font-weight="700">C · External inquiries (2)</text><text x="18" y="240" font-size="11.5">words processed</text><text x="18" y="256" font-size="11.5">errors so far</text><rect x="396" y="206" width="196" height="54" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="406" y="223" font-size="12" font-weight="700">D · External files (2)</text><text x="406" y="240" font-size="11.5">document file</text><text x="406" y="256" font-size="11.5">personal dictionary</text><rect x="222" y="226" width="156" height="38" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><text x="232" y="243" font-size="12" font-weight="700">E · Internal file (1)</text><text x="232" y="260" font-size="11.5">dictionary</text><rect x="232" y="112" width="136" height="48" rx="10" fill="var(--ink)"/><text x="300" y="141" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--inv)">Spelling checker</text></svg></div><figcaption>A = 2 inputs, B = 3 outputs, C = 2 inquiries, D = 2 external files, E = 1 internal file.</figcaption></figure>
+  <div class="tbl-wrap"><table><thead><tr><th>Step</th><th>Calculation</th><th class="c">Result</th></tr></thead><tbody>
+    <tr><td>UFC, every item average</td><td>4A + 5B + 4C + 10D + 7E = 4·2 + 5·3 + 4·2 + 10·2 + 7·1</td><td class="c"><b>58</b></td></tr>
+    <tr><td>UFC, dictionary and misspelled-word report complex</td><td>4·2 + (5·2 + 7·1) + 4·2 + 10·2 + 10·1</td><td class="c"><b>63</b></td></tr>
+    <tr><td>TCF</td><td>F3, F5, F9, F11, F12, F13 = 0; F1, F2, F6, F7, F8, F14 = 3; F4, F10 = 5 → ΣF = 18 + 10 = 28 → 0.65 + 0.28</td><td class="c"><b>0.93</b></td></tr>
+    <tr><td>FP</td><td>63 × 0.93 = 58.59</td><td class="c"><b>59</b></td></tr>
+  </tbody></table></div>
+  <div class="trap"><p>Only the items named as complex change weight: the report is <b>one of the three outputs</b>, so outputs = 5·2 + 7·1, not 7·3. The dictionary is the <b>internal</b> file (7 → 10).</p></div>
+
+  <h3>Applications of size measures</h3>
+  <ul>
+    <li><b>Normalize other measures:</b> faults per KLOC (to compare quality of methods, classes, packages, subsystems, systems) · cost per delivered KLOC or per function point.</li>
+    <li><b>Reuse:</b> in a large telecom system, trouble reports per KLOC were lower for reused code.</li>
+    <li><b>Testing:</b> test-suite size (SLOC of test code, number of test cases), or size of the test requirements: statement/node coverage (statements, nodes, or states), branch/edge coverage (branch destinations, edges, or transitions).</li>
+  </ul>
+  <p class="view">OO products can be sized by classes, objects, methods, and links through associations, inheritance and use dependencies. Functional size comes from problem statements or specifications using function points or COCOMO II. Size can normalize other measures, e.g. defects per LOC or per function point.</p>
+</section>
+
+<!-- ============ TEST METRICS ============ -->
+<section class="section" id="test"><div class="sec-head"><h2 class="text-fluid-md">Software test metrics <span class="prio">formula</span></h2><p>How many test cases to prepare, and how much the tests cover.</p><p class="src">Test estimation and coverage</p></div>
+  <div class="f-card">
+    <div class="name">Estimating the number of test cases</div>
+    <div class="formula"><math display="block"><msub><mi>N</mi><mtext>time</mtext></msub><mo>=</mo><mfrac><mrow><mtext>available time</mtext><mo>×</mo><mtext>available staff</mtext></mrow><mtext>average time to prepare one test case</mtext></mfrac></math></div>
+    <div class="formula"><math display="block"><msub><mi>N</mi><mtext>cost</mtext></msub><mo>=</mo><mfrac><mtext>available budget</mtext><mtext>average preparation cost per test case</mtext></mfrac><mspace width="1.4em"/><mi>N</mi><mo>=</mo><mtext>min</mtext><mo>(</mo><msub><mi>N</mi><mtext>time</mtext></msub><mo>,</mo><msub><mi>N</mi><mtext>cost</mtext></msub><mo>)</mo></math></div>
+    <p><b>Example:</b> budget $4M, 10% for test preparation, $250 or 4 hours per test case, 25 weeks × 40 hours, 5 staff. Cost: 4,000,000 × 0.1 / 250 = 1,600. Time: 25 × 40 × 5 / 4 = 1,250. <b>N = min = 1,250 test cases.</b></p>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>Formula (× 100%)</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><b>Statement coverage</b> CV<sub>s</sub></td><td>S<sub>t</sub> / S<sub>p</sub></td><td>statements tested by at least one test case / total statements</td></tr>
+    <tr><td><b>Branch coverage</b> CV<sub>b</sub></td><td>n<sub>bt</sub> / n<sub>b</sub></td><td>branches tested / total branches</td></tr>
+    <tr><td><b>Component coverage</b> CV<sub>cm</sub></td><td>n<sub>cmt</sub> / n<sub>cm</sub></td><td>components tested / total components</td></tr>
+    <tr><td><b>GUI coverage</b> CV<sub>GUI</sub></td><td>n<sub>GUIt</sub> / n<sub>GUI</sub></td><td>GUI elements tested (menus, buttons, selections, text fields) / total</td></tr>
+    <tr><td><b>Test pass rate</b> R<sub>tp</sub></td><td>n<sub>t pass</sub> / n<sub>t case</sub></td><td>test cases that produced the expected output</td></tr>
+    <tr><td><b>Test failure rate</b> R<sub>tf</sub></td><td>n<sub>t fail</sub> / n<sub>t case</sub></td><td>test cases that produced a different output</td></tr>
+    <tr><td><b>Test pending rate</b> R<sub>tpend</sub></td><td>n<sub>t pend</sub> / n<sub>t case</sub></td><td>test cases that could not run, or whose output could not be verified</td></tr>
+  </tbody></table></div>
+  <h3>Worked example: coverage</h3>
+  <div class="two">
+    <figure><svg viewBox="0 0 460 320" role="img" aria-label="Flowchart of the grade program with decisions D1 and D2">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.6"><path d="M230 40 V58" marker-end="url(#arr)"/><path d="M168 85 H142" marker-end="url(#arr)"/><path d="M230 110 V148" marker-end="url(#arr)"/><path d="M168 175 H142" marker-end="url(#arr)"/><path d="M292 175 H328" marker-end="url(#arr)"/><path d="M25 85 H12 V297 H178" marker-end="url(#arr)"/><path d="M82 190 V262 H215 V280" marker-end="url(#arr)"/><path d="M387 190 V262 H245 V280" marker-end="url(#arr)"/></g><rect x="180" y="10" width="100" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="230.0" y="29.0" text-anchor="middle" font-size="12">S1 read(score)</text><path d="M230 60.0 L292.0 85 L230 110.0 L168.0 85 Z" fill="color-mix(in srgb,var(--d-blue) 12%,var(--d-node))" stroke="var(--ink)" stroke-width="1.8"/><text x="230" y="89" text-anchor="middle" font-size="11">D1 score ≥ 90</text><rect x="25" y="70" width="115" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="82.5" y="89.0" text-anchor="middle" font-size="12">S3 grade = "A"</text><path d="M230 150.0 L292.0 175 L230 200.0 L168.0 175 Z" fill="color-mix(in srgb,var(--d-blue) 12%,var(--d-node))" stroke="var(--ink)" stroke-width="1.8"/><text x="230" y="179" text-anchor="middle" font-size="11">D2 score ≥ 50</text><rect x="25" y="160" width="115" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="82.5" y="179.0" text-anchor="middle" font-size="12">S5 grade = "Pass"</text><rect x="330" y="160" width="115" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="387.5" y="179.0" text-anchor="middle" font-size="12">S6 grade = "Fail"</text><rect x="180" y="282" width="100" height="30" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="230.0" y="301.0" text-anchor="middle" font-size="12">S7 print(grade)</text>
+  <g font-size="11" font-weight="700"><text x="148" y="78">T</text><text x="238" y="132">F</text><text x="148" y="168">T</text><text x="300" y="168">F</text></g></svg><figcaption>7 statements (S1–S7, counting the two decisions) and 4 branches (D1-T, D1-F, D2-T, D2-F).</figcaption></figure>
+    <div>
+      <p>Tests: <b>{score = 95, score = 70}</b>.</p>
+      <ul>
+        <li>95 runs S1, D1, S3, S7. 70 runs S1, D1, D2, S5, S7.</li>
+        <li>Never run: S6 (grade = "Fail"). Executed: 6 of 7 → <b>statement coverage = 6/7 = 85.7%</b>.</li>
+        <li>Branches taken: D1-True (95), D1-False and D2-True (70). Never: D2-False → <b>branch coverage = 3/4 = 75%</b>.</li>
+      </ul>
+      <div class="tip"><p>Adding a test with score &lt; 50 (e.g. 30) covers S6 and D2-False → both coverages reach 100%.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SMELL DETECTION ============ -->
+<section class="section" id="detect"><div class="sec-head"><h2 class="text-fluid-md">Detecting smells with metrics <span class="prio">thresholds</span></h2><p>Detection strategies: metric conditions joined with AND / OR. FEW, MANY, HIGH, ONE THIRD and so on are named thresholds.</p><p class="src">Lanza &amp; Marinescu (2006) · Bigonha et al. (2019)</p></div>
+  <p>Fowler et al. (1999) identified <b>22 code bad smells</b>: “indications that there is trouble that can be solved by a refactoring”. They are widely used to find refactoring opportunities (Mens &amp; Tourwé, 2004), and many detection tools are <b>metric-based</b>.</p>
+  <div class="two">
+    <div class="tbl-wrap"><table><thead><tr><th>Class-level flaws</th></tr></thead><tbody><tr><td>God / Large Class</td></tr><tr><td>Data Class</td></tr><tr><td>Brain Class</td></tr><tr><td>Refused Parent Bequest</td></tr><tr><td>Tradition Breaker</td></tr></tbody></table></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Method-level flaws</th></tr></thead><tbody><tr><td>Feature Envy</td></tr><tr><td>Shotgun Surgery</td></tr><tr><td>Brain Method</td></tr><tr><td>Intensive Coupling</td></tr><tr><td>Significant Duplication</td></tr></tbody></table></div>
+  </div>
+
+  <h3>Class-level strategies</h3>
+  <div class="det"><div class="dn">God Class</div>
+    <p class="gloss">Centralizes the intelligence of the system: does too much itself, delegates only minor details to trivial classes, and uses other classes' data. Breaks “one class, one responsibility”.</p>
+    <div class="logic"><span class="cond">ATFD &gt; FEW</span><span class="op">AND</span><span class="cond">WMC ≥ VERY HIGH</span><span class="op">AND</span><span class="cond">TCC &lt; ONE THIRD</span></div>
+    <p class="gloss">Uses more than a few attributes of other classes · very high functional complexity · low cohesion.</p></div>
+  <div class="det"><div class="dn">Large Class (related strategy)</div>
+    <div class="logic"><span class="cond">LCOM ≥ Bad</span><span class="op">AND</span><span class="cond">WMC ≥ Bad</span><span class="op">AND</span><span class="cond">NOF ≥ Bad</span><span class="op">AND</span><span class="cond">NOM ≥ Bad</span></div>
+    <p class="gloss">Size, complexity and lack of cohesion together. NOF = number of fields, NOM = number of methods.</p></div>
+  <div class="det"><div class="dn">Data Class</div>
+    <p class="gloss">Data holder without complex functionality, yet other classes rely on it strongly. Data and behaviour are not kept together, and others can see and change its data → fragile design.</p>
+    <div class="logic"><span class="cond">WOC &lt; ONE THIRD</span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">NOPA + NOAM &gt; FEW</span><span class="op">AND</span><span class="cond">WMC &lt; HIGH</span></span><span class="op or">OR</span><span class="grp"><span class="cond">NOPA + NOAM &gt; MANY</span><span class="op">AND</span><span class="cond">WMC &lt; VERY HIGH</span></span></span></div>
+    <p class="gloss">Interface reveals data rather than services · reveals many attributes and is not complex. Related strategy: <b>NSC ≤ Good AND DIT ≤ Good AND NOF &gt; Regular</b> (few subclasses, shallow, many fields).</p></div>
+  <div class="det"><div class="dn">Brain Class</div>
+    <p class="gloss">A complex class that accumulates too much intelligence, usually in several Brain Methods.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">Brain Methods &gt; 1</span><span class="op">AND</span><span class="cond">LOC ≥ VERY HIGH</span></span><span class="op or">OR</span><span class="grp"><span class="cond">Brain Methods = 1</span><span class="op">AND</span><span class="cond">LOC ≥ 2 × VERY HIGH</span><span class="op">AND</span><span class="cond">WMC ≥ 2 × VERY HIGH</span></span></span><span class="op">AND</span><span class="cond">WMC ≥ VERY HIGH</span><span class="op">AND</span><span class="cond">TCC &lt; HALF</span></div>
+    <p class="gloss">(more than one Brain Method and very large, OR only one but extremely large and complex) AND very complex and non-cohesive.</p></div>
+  <div class="det"><div class="dn">Refused Parent Bequest</div>
+    <p class="gloss">The child does not use its parent's bequest. Using it means: calling a protected method of the parent, accessing a protected attribute, or overriding/specializing a parent method.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">NProtM &gt; FEW</span><span class="op">AND</span><span class="cond">BUR &lt; A THIRD</span></span><span class="op or">OR</span><span class="cond">BOvR &lt; A THIRD</span></span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">AMW &gt; AVERAGE</span><span class="op or">OR</span><span class="cond">WMC &gt; AVERAGE</span></span><span class="op">AND</span><span class="cond">NOM &gt; AVERAGE</span></span></div>
+    <p class="gloss">Child ignores the bequest (parent offers protected members but the child uses little, or rarely overrides) AND the child is not too small and simple.</p></div>
+  <div class="det"><div class="dn">Tradition Breaker</div>
+    <p class="gloss">A child should not add a large set of services unrelated to its base class. More intelligence is fine; adding only brand-new services that hardly use the inherited ones is not.</p>
+    <div class="logic"><span class="grp"><span class="cond">NAS ≥ AVERAGE NOM</span><span class="op">AND</span><span class="cond">PNAS ≥ TWO THIRDS</span></span><span class="op">AND</span><span class="grp"><span class="grp"><span class="cond">AMW &gt; AVERAGE</span><span class="op or">OR</span><span class="cond">WMC ≥ VERY HIGH</span></span><span class="op">AND</span><span class="cond">NOM ≥ HIGH</span></span><span class="op">AND</span><span class="grp"><span class="cond">parent AMW &gt; AVERAGE</span><span class="op">AND</span><span class="cond">parent NOM &gt; HIGH / 2</span><span class="op">AND</span><span class="cond">parent WMC ≥ VERY HIGH / 2</span></span></div>
+    <p class="gloss">Excessive increase of the child's interface AND the child has substantial size and complexity AND the parent is neither small nor dumb.</p></div>
+
+  <h3>Method-level strategies</h3>
+  <div class="det"><div class="dn">Feature Envy</div>
+    <p class="gloss">A method more interested in other classes' data than its own (directly or through accessors). It is probably misplaced: keep data and the operations on it together to limit ripple effects.</p>
+    <div class="logic"><span class="cond">ATFD &gt; FEW</span><span class="op">AND</span><span class="cond">LAA &lt; ONE THIRD</span><span class="op">AND</span><span class="cond">FDP ≤ FEW</span></div>
+    <p class="gloss">Uses more than a few foreign attributes · far more foreign than own attributes · those attributes come from very few classes.</p></div>
+  <div class="det"><div class="dn">Shotgun Surgery</div>
+    <p class="gloss">Strong <b>afferent (incoming)</b> coupling: one method is called by many methods in many classes, so changing it ripples everywhere.</p>
+    <div class="logic"><span class="cond">CM &gt; Short Memory Cap</span><span class="op">AND</span><span class="cond">CC &gt; MANY</span></div>
+    <p class="gloss">Called by too many methods · incoming calls from many classes. (Here CC = Changing Classes, not cyclomatic complexity.)</p></div>
+  <div class="det"><div class="dn">Brain Method</div>
+    <p class="gloss">Centralizes the functionality of a class, as a God Class does for a whole subsystem or system.</p>
+    <div class="logic"><span class="cond">LOC &gt; HIGH(class) / 2</span><span class="op">AND</span><span class="cond">CYCLO ≥ HIGH</span><span class="op">AND</span><span class="cond">MAXNESTING ≥ SEVERAL</span><span class="op">AND</span><span class="cond">NOAV &gt; MANY</span></div>
+    <p class="gloss">Excessively large · many branches · deep nesting · many variables. Related Long Method strategy: <b>MLOC ≥ Bad AND VG ≥ Bad AND NBD ≥ Bad</b> (method LOC, McCabe, nested block depth).</p></div>
+  <div class="det"><div class="dn">Intensive Coupling</div>
+    <p class="gloss">An operation intensively coupled with methods from a handful of classes.</p>
+    <div class="logic"><span class="grp"><span class="grp"><span class="cond">CINT &gt; Short Memory Cap</span><span class="op">AND</span><span class="cond">CDISP &lt; HALF</span></span><span class="op or">OR</span><span class="grp"><span class="cond">CINT &gt; FEW</span><span class="op">AND</span><span class="cond">CDISP &lt; A QUARTER</span></span></span><span class="op">AND</span><span class="cond">MAXNESTING &gt; SHALLOW</span></div>
+    <p class="gloss">Calls too many methods from few unrelated classes AND has more than shallow nesting.</p></div>
+  <div class="det"><div class="dn">Significant Duplication</div>
+    <p class="gloss">Duplication harms the uniqueness of entities: if only class X should implement a feature, bugs are easy to find; duplicates break that assumption.</p>
+    <div class="logic"><span class="cond">SEC &gt; AVERAGE(LOC / operation)</span><span class="op or">OR</span><span class="grp"><span class="cond">SDC ≥ 2 × (FEW + 1) + 1</span><span class="op">AND</span><span class="cond">SEC &gt; FEW</span><span class="op">AND</span><span class="cond">LB ≤ FEW</span></span></div>
+    <p class="gloss">A significant standalone exact clone, OR a duplication chain: at least two relevant exact clones, each longer than a few lines, separated by only a few lines. SEC = size of exact clone, SDC = size of duplication chain, LB = line bias (distance between clones).</p></div>
+
+  <div class="f-card">
+    <div class="name">Evaluating a detection strategy</div>
+    <div class="formula"><math display="block"><mtext>Recall</mtext><mo>=</mo><mfrac><mtext>reference instances detected</mtext><mtext>all reference instances</mtext></mfrac><mspace width="1.4em"/><mtext>Precision</mtext><mo>=</mo><mfrac><mtext>reported instances confirmed</mtext><mtext>all reported instances</mtext></mfrac></math></div>
+    <p>Example (Large Class in Apache Maven): recall = 70%, precision = 37%. Thresholds help pick classes for review but can give <b>false positives</b>.</p>
+  </div>
+
+  <h3>Metric definitions used by the strategies</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>Definition</th></tr></thead><tbody>
+    <tr><td><b>AMW</b> average method weight</td><td>average static complexity (CYCLO) of all methods in a class</td></tr>
+    <tr><td><b>ATFD</b> access to foreign data</td><td>attributes of unrelated classes accessed directly or through accessors</td></tr>
+    <tr><td><b>BOvR</b> base class overriding ratio</td><td>methods that override base-class methods ÷ total methods of the class</td></tr>
+    <tr><td><b>BUR</b> base class usage ratio</td><td>inheritance-specific members used ÷ inheritance-specific members of the base class</td></tr>
+    <tr><td><b>CC</b> changing classes</td><td>classes in which the methods calling the measured method are defined</td></tr>
+    <tr><td><b>CDISP</b> coupling dispersion</td><td>classes defining the operations called ÷ CINT</td></tr>
+    <tr><td><b>CINT</b> coupling intensity</td><td>distinct operations called by the measured operation</td></tr>
+    <tr><td><b>CM</b> changing methods</td><td>distinct methods that call the measured method</td></tr>
+    <tr><td><b>CYCLO</b></td><td>McCabe's cyclomatic number: linearly independent paths through an operation</td></tr>
+    <tr><td><b>FDP</b> foreign data providers</td><td>classes in which the attributes counted by ATFD are defined</td></tr>
+    <tr><td><b>HIT</b> height of inheritance tree</td><td>maximum path length from a class to its deepest subclass</td></tr>
+    <tr><td><b>LAA</b> locality of attribute accesses</td><td>attributes of the method's own class ÷ all variables accessed (incl. through accessors)</td></tr>
+    <tr><td><b>LOC</b></td><td>lines of an operation, <b>including</b> blank lines and comments</td></tr>
+    <tr><td><b>MAXNESTING</b></td><td>maximum nesting level of control structures in an operation</td></tr>
+    <tr><td><b>NAS</b> number of added services</td><td>public methods not overridden or specialized from ancestors</td></tr>
+    <tr><td><b>NOAM</b></td><td>number of accessor (getter and setter) methods</td></tr>
+    <tr><td><b>NOAV</b></td><td>variables accessed directly: parameters, locals, instance and global variables</td></tr>
+    <tr><td><b>NOM</b> · <b>NOPA</b></td><td>number of methods · number of public attributes</td></tr>
+    <tr><td><b>NProtM</b></td><td>protected methods and attributes of a class</td></tr>
+    <tr><td><b>PNAS</b></td><td>NAS ÷ total public methods</td></tr>
+    <tr><td><b>TCC</b></td><td>relative number of method pairs accessing at least one common attribute</td></tr>
+    <tr><td><b>WMC</b> weighted method count</td><td>sum of CYCLO of all methods</td></tr>
+    <tr><td><b>WOC</b> weight of a class</td><td>“functional” public methods ÷ total public members</td></tr>
+  </tbody></table></div>
+</section>
+
 <section class="section" id="ch1"><div class="sec-head"><h2 class="text-fluid-md">Ch 1 · Measurement: what and why</h2><p class="src">Measurement fundamentals</p></div><div class="f-card">
     <div class="name">Definition</div>
     <p><b>Measurement</b> = assigning numbers or symbols to <b>attributes</b> of <b>entities</b> in the real world, by <b>clearly defined rules</b>.</p>
@@ -1578,6 +2047,21 @@ details[open] summary::before{content:"−"}
   </div>
   <p><b>Who measures:</b> developers (requirements consistent and complete? design quality? code ready for testing?) · managers (delivery date, budget) · customers (meets requirements? enough quality?) · maintainers (what to upgrade).</p>
   <p><b>Scope of software metrics:</b> quality models and measures (e.g. use → factor → criteria → metrics: product operation = usability, reliability, efficiency; product revision = reusability, maintainability, portability, testability) · reliability models (part of most quality models) · security metrics · structural and complexity metrics · capability maturity assessment · management by metrics · evaluation of methods and tools.</p>
+
+  <h4>More on what measurement is</h4>
+  <p><b>Everyday life:</b> measurement is at the heart of economic, radar, medical and weather systems, and we use it daily (price, height, distance, speed). It helps us understand our world, interact with it and improve our lives.</p>
+  <div class="two">
+    <div class="f-card"><div class="name">Questions to think about</div>
+      <ul>
+        <li>In a room with blue walls, is “blue” a measure of the room's colour?</li>
+        <li>Is intelligence adequately measured by an IQ test score?</li>
+        <li>Why can we say “Ahmed is twice as tall as Khalid” but not “today is twice as hot as yesterday”? Height is on a <b>ratio</b> scale (true zero); temperature in °C is only <b>interval</b>, so ratios are meaningless.</li>
+      </ul></div>
+    <div class="f-card"><div class="name">Why make things measurable</div>
+      <p>Measurement makes concepts more <b>visible</b>, so more understandable and controllable. Even when it is unclear how to measure an attribute, <b>proposing</b> a measure opens a debate that leads to better understanding.</p>
+      <p>Measurement is necessary even when a project is not in trouble: how can you tell a project is healthy with no measures of its health? We must <b>control</b> projects, not just run them.</p></div>
+  </div>
+  <div class="tip"><p><b>Resource estimation without measures:</b> picture a boss pointing at a building on a screen: “I want its weight, to the nearest milligram, from your eyes and thumb.” Estimating without instruments or context is guessing. Software estimates need real measures.</p></div>
   <p><b>Summary:</b> without measurement you cannot tell if process/product is improving · metrics set meaningful goals and a baseline · they find causes of defects · on a product they show which requirements may change, which modules are error-prone, how much testing each module needs.</p>
 </section>
 
@@ -1879,7 +2363,240 @@ details[open] summary::before{content:"−"}
 </section>
 
 <!-- ============ PRACTICE ============ -->
-<section class="section" id="practice"><div class="sec-head"><h2 class="text-fluid-md">Practice with answers</h2><p>Try each one, then open the answer. Groups A–C are the priority files.</p><p class="src">Calculation-first, like the exam</p></div>
+
+<!-- ============ STRUCTURE ============ -->
+<section class="section" id="struct"><div class="sec-head"><h2 class="text-fluid-md">Measuring structure</h2><p>Control flow vs data flow, and the properties any complexity, length, coupling or cohesion measure must satisfy.</p><p class="src">Measuring internal product attributes: structure</p></div>
+  <p>Structure is linked to quality. The structure of requirements, design and code explains why it can be hard to convert one product into another (design → code), to test a product, and to predict external attributes from early internal measures. A large module is assumed to take longer to specify, design, code and test, but experience shows that is not always true: <b>structure</b> also drives development and maintenance effort.</p>
+  <div class="two">
+    <div class="f-card"><div class="name">Control flow structure</div><p>The order in which instructions run: the iterative and looping nature of programs. It shows that one instruction may run many times, while <b>size counts it only once</b>.</p></div>
+    <div class="f-card"><div class="name">Data flow structure</div><p>Follows the trail of a data item as the program creates or handles it. Transactions on data are often more complex than the instructions that implement them; data flow measures show how data behaves as it interacts with the program.</p></div>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Property</th><th>Complexity</th><th>Length</th><th>Coupling</th><th>Cohesion</th></tr></thead><tbody>
+    <tr><td>Nonnegativity</td><td>never negative</td><td>never negative</td><td>never negative</td><td>normalized between <b>0 and 1</b></td></tr>
+    <tr><td>Null value</td><td>no links → 0</td><td>no links → 0</td><td>no links to outside elements → 0</td><td>no links between elements → 0</td></tr>
+    <tr><td>Adding links</td><td>symmetry: does not depend on how links are represented</td><td>between <b>connected</b> elements: does not increase · between <b>non-connected</b> elements: does not decrease</td><td>monotonicity: adding inter-module links does not decrease coupling</td><td>monotonicity: adding links inside a module does not decrease cohesion</td></tr>
+    <tr><td>Combining modules</td><td>module monotonicity: system ≥ sum of any two modules with no relationships in common</td><td>—</td><td>merging: new coupling ≤ sum of the two</td><td>merging unrelated modules: new cohesion ≤ the greater of the two</td></tr>
+    <tr><td>Disjoint modules</td><td>system = <b>sum</b> of the modules</td><td>system = <b>maximum</b> of the modules</td><td>merging disjoint, unlinked modules: coupling = <b>sum</b></td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="tip"><p><b>Length vs size:</b> length of disjoint modules is the <b>maximum</b>, not the sum. Height is a length attribute of a person; mass is a size attribute. Examples of length: maximum depth of a tree, maximum nesting depth of a program.</p></div>
+</section>
+
+<!-- ============ EXTERNAL ATTRIBUTES ============ -->
+<section class="section" id="ext"><div class="sec-head"><h2 class="text-fluid-md">External attributes: quality, defects, usability, maintainability</h2><p>Quality models, defect density, usability and maintainability measures.</p><p class="src">Measuring external product attributes</p></div>
+  <p>Quality has been defined as fitness for purpose, conformance to specification, or degree of excellence. To measure it, define quality through specific product attributes the user cares about, so targets can be set in measurable form. Because quality is a composite of many characteristics, it is captured in a <b>model</b>.</p>
+  <div class="flow"><div><b>Quality factors</b>: key attributes from the user's view, too high-level to measure directly</div><div><b>Quality criteria</b>: lower-level attributes that factors decompose into</div><div><b>Quality metrics</b>: low-level, directly measurable attributes (product and process)</div></div>
+
+  <div class="two">
+    <div>
+      <h4>Boehm model</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Primary use</th><th>Intermediate constructs</th></tr></thead><tbody>
+        <tr><td>General utility → <b>As-is utility</b></td><td>reliability, efficiency, human engineering</td></tr>
+        <tr><td>General utility → <b>Maintainability</b></td><td>testability, understandability, modifiability</td></tr>
+        <tr><td>General utility → <b>Portability</b></td><td>(direct)</td></tr>
+      </tbody></table></div>
+      <p class="view">Primitive constructs: device independence, completeness, accuracy, consistency, device efficiency, accessibility, communicativeness, structuredness, self-descriptiveness, conciseness, legibility, augmentability → metrics.</p>
+    </div>
+    <div>
+      <h4>McCall model: 11 factors, 23 criteria, 41 metrics</h4>
+      <div class="tbl-wrap"><table><thead><tr><th>Use</th><th>Factors</th></tr></thead><tbody>
+        <tr><td><b>Product operation</b></td><td>usability, integrity, efficiency, correctness, reliability</td></tr>
+        <tr><td><b>Product revision</b></td><td>maintainability, testability, flexibility</td></tr>
+        <tr><td><b>Product transition</b></td><td>reusability, portability, interoperability</td></tr>
+      </tbody></table></div>
+      <p class="view">Criteria include operability, training, communicativeness, I/O volume and rate, access control and audit, storage and execution efficiency, traceability, completeness, accuracy, error tolerance, consistency, simplicity, conciseness, instrumentation, expandability, generality, self-descriptiveness, modularity, machine and software-system independence, communications and data commonality.</p>
+    </div>
+  </div>
+  <div class="two">
+    <div class="f-card"><div class="name">Fixed model approach</div><p>Assume the needed quality factors are a subset of a published model. Accept its criteria, metrics <b>and</b> the relationships among them, then use the data to judge quality. Boehm and McCall are typical fixed models.</p></div>
+    <div class="f-card"><div class="name">“Define your own model” approach</div><p>Accept that quality has many attributes but not a given model. Agree with prospective users on the important attributes and a decomposition (possibly guided by a model), with specific measures and relationships, then measure against quantified targets.</p></div>
+  </div>
+
+  <div class="f-card">
+    <div class="name">McCall checklist example: completeness → correctness</div>
+    <p>Each criterion has a yes/no checklist over requirements (R), design (D) and implementation (I). The completeness checklist has 9 conditions: unambiguous references [R,D,I] · all data references defined, computed or obtained [R,D,I] · all defined functions used [R,D,I] · all referenced functions defined [R,D,I] · all conditions and processing defined for each decision point [R,D,I] · calling-sequence parameters agree [D,I] · all problem reports resolved [R,D,I] · design agrees with requirements [D] · code agrees with design [I]. So <b>6 apply to R, 8 to D, 8 to I</b>. Yes = 1, no = 0.</p>
+    <div class="formula"><math display="block"><mtext>completeness</mtext><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mo>(</mo><mfrac><msub><mtext>yes</mtext><mi>R</mi></msub><mn>6</mn></mfrac><mo>+</mo><mfrac><msub><mtext>yes</mtext><mi>D</mi></msub><mn>8</mn></mfrac><mo>+</mo><mfrac><msub><mtext>yes</mtext><mi>I</mi></msub><mn>8</mn></mfrac><mo>)</mo></mrow><mspace width="1.4em"/><mtext>correctness</mtext><mo>=</mo><mfrac><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><mn>3</mn></mfrac></math></div>
+    <p>x, y, z = completeness, traceability, consistency (correctness depends on these three). Result between 0 and 1.</p>
+  </div>
+
+  <h3>ISO/IEC 9126-1 → ISO/IEC 25010 (SQuaRE)</h3>
+  <p>A derivation of McCall (1992) became ISO/IEC 9126-1 (2003), replaced in 2011 by <b>ISO/IEC 25010</b>. Quality = “the degree to which a software product satisfies stated and implied needs when used under specified conditions.” Its <b>eight characteristics</b> are claimed to be comprehensive, each refined into subcharacteristics:</p>
+  <div class="iso">
+    <div><b>Functional suitability</b>completeness, correctness, appropriateness</div>
+    <div><b>Performance efficiency</b>time behaviour, resource utilisation, capacity</div>
+    <div class="new"><b>Compatibility</b>co-existence, interoperability</div>
+    <div><b>Usability</b>appropriateness recognizability, learnability, operability, user error protection, UI aesthetics, accessibility</div>
+    <div><b>Reliability</b>maturity, availability, fault tolerance, recoverability</div>
+    <div class="new"><b>Security</b>confidentiality, integrity, non-repudiation, accountability, authenticity</div>
+    <div><b>Maintainability</b>modularity, reusability, analysability, modifiability, testability</div>
+    <div><b>Portability</b>adaptability, installability, replaceability</div>
+  </div>
+  <p class="view">Compatibility and security are highlighted as the characteristics 25010 added as separate top-level characteristics. Many 25010 subcharacteristics and metrics come from the ISO/IEC 9126-2, -3 and -4 technical reports.</p>
+  <div class="flow"><div>Establish evaluation requirements (objectives, quality requirements, extent)</div><div>Specify the evaluation (measures, criteria)</div><div>Design the evaluation activities</div><div>Conduct the evaluation</div><div>Conclude: analyse, report, give feedback, store results</div></div>
+  <p class="view">The five stages of the evaluation process (ISO/IEC 25040:2011), which also defines stakeholder roles. Across nine quality models, <b>reliability</b> appears most often (8 of 9), then efficiency, usability and portability (7), then maintainability (6).</p>
+
+  <h3>Defect density</h3>
+  <div class="f-card">
+    <div class="name">Defect density, the de facto quality measure</div>
+    <div class="formula"><math display="block"><mtext>defect density</mtext><mo>=</mo><mfrac><mtext>number of known defects</mtext><mtext>product size</mtext></mfrac></math></div>
+    <p><b>Known</b> defects = found by testing, inspection and similar · <b>latent</b> defects = present but not yet known.</p>
+  </div>
+  <div class="trap"><ul>
+    <li>No consensus on what a defect is: post-release failures, residual faults (all found after release), all known faults, or faults found after a fixed point (e.g. after unit testing).</li>
+    <li>It is <b>not</b> a defect <b>rate</b>: a rate counts defects per unit of <b>time</b> (operational or clock time), a good measure for reliability.</li>
+    <li>No consensus on how to measure size, so densities are only comparable with the same size definition.</li>
+    <li>It is a product measure derived from the defect-finding <b>process</b>: it may say more about how well defects are found and reported than about the product.</li>
+    <li>Even exact residual-fault counts don't predict operation: fault seriousness is unknown in advance and usage varies.</li>
+  </ul></div>
+
+  <h3>Usability</h3>
+  <p><b>Usability</b> (ISO/IEC 25010): the degree to which a product can be used by specified users to achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use. Intuitively, “user-friendliness”.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>External measure (Hornbaek, 180 studies)</th><th>What it captures</th></tr></thead><tbody>
+    <tr><td><b>Effectiveness</b></td><td>whether users complete tasks correctly: counts or % of completed tasks, errors made</td></tr>
+    <tr><td><b>Efficiency</b></td><td>time to complete tasks, input rate (keyboard, mouse)</td></tr>
+    <tr><td><b>Satisfaction</b></td><td>subjective quality of interaction, via standard questionnaires</td></tr>
+  </tbody></table></div>
+  <p>Not in the 25010 definition: <b>accessibility</b> (use by people with visual, hearing or physical impairments) · <b>universality</b> (effect of cultural norms, e.g. layouts and naming) · <b>trustfulness</b> (how far users should trust the system).</p>
+  <p><b>Internal attributes</b> assumed to help (menus and graphics, informative error messages, help functions, consistent interfaces, well-structured manuals) have <b>no known explicit relationship</b> to external usability. Most internal “usability” measures are really measures of text structure (readability).</p>
+
+  <h3>Maintainability</h3>
+  <p><b>Maintainability</b> (ISO/IEC 25010): the degree of effectiveness and efficiency with which a product can be modified by the intended maintainers. It applies to specifications, designs and test plans too, not only code.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>Maintenance type</th><th>Change made to…</th></tr></thead><tbody>
+    <tr><td><b>Corrective</b></td><td>fix faults</td></tr>
+    <tr><td><b>Adaptive</b></td><td>run in a different environment (computer, OS)</td></tr>
+    <tr><td><b>Perfective</b></td><td>clarify the system structure</td></tr>
+    <tr><td><b>Preventive</b></td><td>improve maintainability</td></tr>
+  </tbody></table></div>
+  <div class="two">
+    <div class="f-card">
+      <div class="name">External view: MTTR</div>
+      <p><b>Mean time to repair</b> = the average time the maintenance team needs to implement a change and restore the system to working order. Records needed: problem recognition time · administrative delay · maintenance tools collection · problem analysis · change specification · change time (incl. testing and review).</p>
+      <p class="view">Others: total change time ÷ number of changes · unresolved problems and time spent on them · % of changes that introduce new faults · modules modified per change.</p>
+    </div>
+    <div class="f-card">
+      <div class="name">Two approaches</div>
+      <p><b>External, direct:</b> measure the maintenance <b>process</b>; if it is effective, assume the product is maintainable.</p>
+      <p><b>Internal:</b> find internal product attributes (e.g. structure, complexity) that <b>predict</b> the process measures. A poorly structured module is not certain to be hard to maintain, but past evidence says to investigate it (restructure, improve documentation or error handling).</p>
+      <p class="view">Maintenance effort: number of repairs · total maintenance cost · lines added, removed, modified · time spent on corrective, perfective and adaptive work.</p>
+    </div>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Maintainability criterion (IEEE 1061)</th><th>Metrics</th></tr></thead><tbody>
+    <tr><td><b>Correctability</b></td><td>fault counts (closure time, isolate/fix time, fault rate) · effort</td></tr>
+    <tr><td><b>Testability</b></td><td>degree of testing (statement coverage, branch coverage, test plan completeness) · effort</td></tr>
+    <tr><td><b>Expandability</b></td><td>effort (resource prediction, effort expenditure) · change counts (change effort, size, rate)</td></tr>
+  </tbody></table></div>
+  <p class="view">Summary: defect-based measures are useful for baselining and monitoring, but defects found in testing may not cause failures, so high defect levels don't always mean low quality. Usability needs people; no internal attribute obviously predicts it.</p>
+</section>
+
+<!-- ============ VALIDATION + PROPOSE ============ -->
+<section class="section" id="valid"><div class="sec-head"><h2 class="text-fluid-md">Metric validation and proposing a metric</h2><p>Is the metric measuring what it claims? And how do you design one properly?</p><p class="src">Kitchenham, Pfleeger &amp; Fenton (1995) · Westfall · Li (1998)</p></div>
+  <p><b>Validation</b> = showing that a metric truly measures the attribute it claims. Without it, a metric is only a number and decisions based on it can't be trusted.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>Aspect</th><th>Theoretical validation</th><th>Empirical validation</th></tr></thead><tbody>
+    <tr><td>Check</td><td>analytical, from measurement theory</td><td>experimental, from real data</td></tr>
+    <tr><td>Asks</td><td>is the metric well defined? does it obey measurement rules?</td><td>does it work in practice? does it agree with real systems?</td></tr>
+    <tr><td>How</td><td>state the definition formally, then prove or disprove each property</td><td>build a tool, collect data from real projects (several languages and domains), analyse distributions, correlations, predictive power</td></tr>
+    <tr><td>When</td><td>before any data, from the definition only</td><td>after the metric and a collection tool exist</td></tr>
+    <tr><td>Typically checks</td><td>representation condition · scale type · formal properties (e.g. Weyuker's six)</td><td>feasibility (can we collect it?) · distribution (across classes, projects, languages) · external validity (correlates with defects, effort, maintainability?)</td></tr>
+    <tr><td>Forms</td><td>representational theory · property-based (axiomatic, analytical, algebraic): Weyuker, Kitchenham, Briand</td><td>experiments · case studies · surveys</td></tr>
+    <tr><td>Limitation</td><td>passing all properties does not guarantee usefulness (Cherniavsky &amp; Smith, 1991)</td><td>results depend on the projects studied → replicate before generalizing</td></tr>
+  </tbody></table></div>
+  <p><b>Why theory matters:</b> a metric that fails the representation condition still produces numbers, but they don't reflect reality; the wrong scale type gives meaningless statements (e.g. averaging an ordinal scale). Representational theory rests on a <b>homomorphism</b> between the empirical and numerical worlds.</p>
+  <div class="two">
+    <div class="f-card">
+      <div class="name">Kitchenham et al. framework</div>
+      <ul>
+        <li><b>Distinguishability</b>: the attribute lets different entities be told apart.</li>
+        <li><b>Representation condition</b>: a valid measure obeys it.</li>
+        <li><b>Equivalence of units</b>: each unit contributing to the measure is equivalent.</li>
+        <li><b>Possible equal values</b>: different entities can have the same value (within measurement error).</li>
+      </ul>
+    </div>
+    <div class="f-card">
+      <div class="name">Applied to WMC</div>
+      <ul>
+        <li>Distinguishability: <b>satisfied</b> (different method counts or complexities give different values).</li>
+        <li>Representation: <b>conditionally satisfied</b> (depends on the method-complexity measure, e.g. CC, being valid).</li>
+        <li>Equivalence of units: <b>satisfied if one measure is used</b> for every method (all CC or all LOC); not if mixed.</li>
+        <li>Possible equal values: <b>satisfied</b> (WMC(A) = WMC(B) = 10 with different designs).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Seven steps to design a metric (Westfall)</h3>
+  <div class="flow">
+    <div><b>Objective</b>: To [understand / evaluate / control / predict] the [attribute] of the [entity] in order to [goal]</div>
+    <div><b>Define entity and attribute</b>, and what the unit means, so everyone applies them the same way</div>
+    <div><b>Model</b>: how the value is obtained; primitives measured directly, complex metrics combine them; keep it practical</div>
+    <div><b>Counting criteria</b> per primitive: inclusion and exclusion rules, timing, repeated observations</div>
+    <div><b>Decide what is good</b>: direction, baseline or target, from customer needs and own data</div>
+    <div><b>Reporting</b>: format (table, trend, comparison), timing, delivery, audience, control value</div>
+    <div><b>Qualifiers</b>: extra views (product, release, package, class type)</div>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Step</th><th>How Li's OO metrics illustrate it</th></tr></thead><tbody>
+    <tr><td>Objective</td><td>DIT uses path length although its rationale is about the ancestors that may influence a class → <b>NAC</b>. “To evaluate inheritance exposure of a class in order to understand potential influence from its ancestors.”</td></tr>
+    <tr><td>Definitions</td><td>The entity is a class. NAC counts all ancestors, NDC all descendants (NOC only direct children). Unit of both: class.</td></tr>
+    <tr><td>Model</td><td>WMC means two things → <b>NLM</b> (local interface size) and <b>CMC</b> (sum of complexities of all local methods, including those not visible outside).</td></tr>
+    <tr><td>Counting</td><td>NAC counts every distinct reachable ancestor, including indirect ones · <b>NLM counts local methods accessible from outside the class</b> · CTA counts distinct classes used as attribute types · CTM counts distinct outgoing messages, excluding messages to locally created objects.</td></tr>
+    <tr><td>What is good</td><td>Li gave no normal values or targets. Published norms can mislead when counting rules differ.</td></tr>
+    <tr><td>Reporting · qualifiers</td><td>e.g. a monthly NAC distribution per release · views by product, release, package, class type.</td></tr>
+    <tr><td>Validation</td><td>Li found ambiguities in existing metrics, documented definition, unit, rationale and instrumentation for each new metric, and used Kitchenham et al.'s framework.</td></tr>
+  </tbody></table></div>
+  <div class="tip"><p><b>Human factors:</b> measuring changes behaviour. Measure products and processes, not individual productivity. Never use a metric as punishment, or ignore its evidence. Balance cost, quality and schedule with several measures. Give the team regular feedback and involve them in defining and interpreting.</p></div>
+</section>
+
+<!-- ============ DATA COLLECTION ============ -->
+<section class="section" id="data"><div class="sec-head"><h2 class="text-fluid-md">Metrics data collection</h2><p>What good data is and how to collect, store and extract it.</p><p class="src">Software metrics data collection</p></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Good data is…</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><b>Correct</b></td><td>collected exactly by the metric's definition rules</td></tr>
+    <tr><td><b>Accurate</b></td><td>small difference from the actual value (a digital clock beats an analog one)</td></tr>
+    <tr><td><b>Precise</b></td><td>has the number of decimal places needed</td></tr>
+    <tr><td><b>Consistent</b></td><td>same from one device or person to another</td></tr>
+    <tr><td><b>Time-stamped</b></td><td>linked to an activity or time period</td></tr>
+    <tr><td><b>Repeatable</b></td><td>the collection can be repeated in other studies</td></tr>
+  </tbody></table></div>
+  <div class="two">
+    <div>
+      <h4>Defining data: developer effort</h4>
+      <ul><li><b>Raw</b>: weekly time sheets per staff member</li><li><b>Refined</b>: effort so far, per developer, per phase</li><li><b>Indirect</b> (analysis): average effort per staff member, effort per design component</li></ul>
+      <p>Organizations differ in goals and culture, so they use different metrics, but share problems: most collect data on <b>quality, cost and duration</b>. Quality data shows how many problems were found, how effective prevention, detection and removal are, whether the product is ready for release, and how it compares with earlier or competing versions.</p>
+    </div>
+    <div>
+      <h4>Ensuring accurate, complete data</h4>
+      <ul><li>Keep procedures simple</li><li>Avoid unnecessary recording</li><li>Train staff in why and how to record</li><li>Return results to the providers promptly, in a useful form</li><li>Validate all data at a central collection point</li></ul>
+      <p>Manual recording is biased and slow; automatic capture is desirable (sometimes essential), though sometimes manual is the only option.</p>
+    </div>
+  </div>
+  <h4>Planning data collection</h4>
+  <div class="flow"><div>Decide which products to measure</div><div>Put them under configuration control</div><div>Choose attributes and how indirect measures are derived (→ which raw data, when)</div><div>Devise IDs for every entity</div><div>Set procedures for forms, analysis and reporting</div><div>Plan when to collect: process vs product data</div></div>
+  <p><b>Storing:</b> a DBMS organizes, stores and retrieves data with better definition, insertion, deletion, update and extraction than paper or flat files, and keeps data consistent and correct. <b>Extracting:</b> database utilities make extraction and calculation of indirect metrics simpler; analysis follows.</p>
+  <p class="view">Examples: a metrics database whose ER model links OO systems, classes (with parents), attributes, methods (signature, modifier, LOC), parameters and data types · the OOMeter tool (Java, C++ and UML parsers → abstract representation → central metrics repository → metrics such as CBO, MPC, DIT, NOC) · <b>SMM</b> (OMG Structured Metrics Metamodel): an extensible metamodel to exchange measures and measurement information · <b>SPMDL</b> (Software Product Metrics Definition Language): an XML-based language to define metrics precisely and reusably.</p>
+  <div class="tip"><p>A metrics program succeeds or fails on its data collection. Keep it simple and non-intrusive. Problem data needs a classification scheme where every problem fits <b>one</b> class and no two classes overlap.</p></div>
+</section>
+
+<!-- ============ LLMs ============ -->
+<section class="section" id="llm"><div class="sec-head"><h2 class="text-fluid-md">Software measurement and LLMs</h2><p>Three roles: the LLM measures, the LLM uses metrics, the LLM is measured.</p><p class="src">Measurement theory applied to LLMs</p></div>
+  <div class="two">
+    <div class="tbl-wrap"><table><thead><tr><th>Measurement task</th><th>Example</th><th>Best choice</th></tr></thead><tbody>
+      <tr><td>Count with a clear formula</td><td>LOC, WMC, CBO</td><td><b>a software tool</b></td></tr>
+      <tr><td>Estimate from text</td><td>story points</td><td>an LLM with rules, then check</td></tr>
+      <tr><td>Give a rating</td><td>readability, requirement clarity</td><td>an LLM as a rater</td></tr>
+    </tbody></table></div>
+    <div class="f-card"><div class="name">Is “maintainability = 7/10” a measure?</div>
+      <p>Which class, and what does maintainability mean (entity, attribute)? If A is easier to maintain than B, is A's score always higher (representation condition)? Is 8/10 twice 4/10 (scale)? Can we average the scores (meaningfulness)?</p>
+      <p><b>Treat LLM ratings as ordinal: use the median, not the mean.</b></p></div>
+  </div>
+  <div class="tbl-wrap"><table><thead><tr><th>Reliability problem</th><th>What to do</th></tr></thead><tbody>
+    <tr><td>Same prompt, different answers</td><td>run several times; report the spread</td></tr>
+    <tr><td>New model version, new results</td><td>record model, version and date</td></tr>
+    <tr><td>Small wording changes the result</td><td>use the same prompt every time</td></tr>
+    <tr><td>Model may have seen the test data</td><td>use new data</td></tr>
+  </tbody></table></div>
+  <p>Compare the LLM with human raters before using it. Research: good prompt examples cut story-point error by 59%; an LLM could replace one human rater in 7 of 10 labelling tasks, not all.</p>
+  <div class="flow"><div><b>Tool measures</b>: WMC, CBO, LCOM, DIT, CC, package metrics</div><div><b>LLM suggests</b>: finds smells, explains high values, suggests refactorings</div><div><b>Tool measures again</b>: did complexity fall? do tests still pass?</div></div>
+  <p>Example: LLM refactoring reduced cyclomatic complexity by 17%. <b>Measuring LLM code:</b> ChatGPT solved 65% of test problems, Copilot 46% · 47% of ChatGPT programs had quality issues · LLM tests had high coverage on small problems but low coverage on real projects. Passing tests does not mean maintainable.</p>
+  <p class="view">Open problems: which metrics still predict defects and effort when AI writes the code? How to measure prompts and AI agents? The tools will change; measurement theory will not.</p>
+</section>
+
+<section class="section" id="practice"><div class="sec-head"><h2 class="text-fluid-md">Practice with answers</h2><p>Try each one, then open the answer. Groups A–C, G–K hold the formula questions.</p><p class="src">Calculation-first, like the exam</p></div>
   <div class="toolbar"><button type="button" id="open-all">Show all answers</button><button type="button" id="close-all">Hide all answers</button></div>
 
   <div class="pgroup"><h3>A · OO metrics <span class="prio">priority</span></h3>
@@ -2150,11 +2867,162 @@ details[open] summary::before{content:"−"}
     <details><summary>Answer</summary><div class="ans"><p>(a) from (pick the typical value) · (b) survey · (c) explanatory (quantitative) · (d) on the third use of Ada · (e) privacy protections for human subjects and that the study is likely to have impact</p></div></details>
   </div>
   </div>
+
+  <div class="pgroup"><h3>G · Class stability <span class="prio">formula</span></h3>
+  <div class="q"><span class="qn">Q36</span><span class="tag">CSM</span>
+    <p>Version i: <code>public class A extends B implements I1, I2</code> with variables <code>private x</code>, <code>private y</code>, <code>protected z</code> and methods m1(), m2(), m3(), m4(). Version i+1: still public and extends B; implements I1 and a new I3 (I2 removed); x unchanged, y becomes public, z deleted, new variable w; m2 becomes m2(int) (same body); m3 changes from public to private; m4's body changes; new method m5. Compute the class stability.</p>
+    <details><summary>Answer</summary><div class="ans">
+      <div class="tbl-wrap"><table><thead><tr><th>Property</th><th class="c">Unchanged / max</th><th class="c">Stab</th></tr></thead><tbody>
+        <tr><td>Class access-level</td><td class="c">1/1</td><td class="c">1</td></tr>
+        <tr><td>Interface name</td><td class="c">1/2 (I2 deleted; I3 is an addition)</td><td class="c">0.5</td></tr>
+        <tr><td>Inherited class</td><td class="c">1/1</td><td class="c">1</td></tr>
+        <tr><td>Class variable</td><td class="c">2/3 (z deleted; w ignored)</td><td class="c">0.667</td></tr>
+        <tr><td>Variable access-level</td><td class="c">1/3 (y changed, z deleted)</td><td class="c">0.333</td></tr>
+        <tr><td>Method signature</td><td class="c">3/4 (m2)</td><td class="c">0.75</td></tr>
+        <tr><td>Method access-level</td><td class="c">3/4 (m3)</td><td class="c">0.75</td></tr>
+        <tr><td>Method body</td><td class="c">3/4 (m4)</td><td class="c">0.75</td></tr>
+      </tbody></table></div>
+      <p class="final">Stability = 5.75 / 8 = 0.719</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q37</span><span class="tag">quick fire</span>
+    <p>(a) Why does adding a method in version i+1 not lower stability? (b) Which property always has maximum 1 in Java, and why? (c) A method keeps its name and parameters but one line of its body changes. Which properties drop? (d) A class has a total of 3 items over all its properties. By how much does one more unchanged item raise its stability?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) The maximum possible change is counted from version i, so new items are not in the denominator. (b) Inherited class name, because Java has no multiple inheritance (class access-level is also always 1: one per class). (c) Only method body. (d) 1 / (3 · 8) = 0.042 (equivalence of units).</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q38</span><span class="tag">hypotheses</span>
+    <p>Write the hypotheses used to validate CSM empirically, and state the result.</p>
+    <details><summary>Answer</summary><div class="ans"><p><b>H0</b>: CSM is not correlated to maintenance effort. <b>H1</b>: CSM is correlated to maintenance effort. Result: more stable classes needed less maintenance effort (a falling trend), so H0 is rejected.</p></div></details>
+  </div>
+  </div>
+
+  <div class="pgroup"><h3>H · Complexity <span class="prio">formula</span></h3>
+  <div class="q"><span class="qn">Q39</span><span class="tag">V(g) from a graph</span>
+    <p>Compute the cyclomatic complexity of this control graph in two ways.</p>
+    <figure><svg viewBox="0 0 210 285" role="img" aria-label="Practice flow graph with nodes 1 to 8" style="max-width:230px;display:block;margin:0 auto">
+  <g fill="none" stroke="var(--ink)" stroke-width="1.8"><path d="M100.0 33.0 L100.0 50.0" marker-end="url(#arr)"/><path d="M92.2 69.8 L68.5 93.5" marker-end="url(#arr)"/><path d="M107.8 69.8 L131.5 93.5" marker-end="url(#arr)"/><path d="M67.8 109.8 L91.5 133.5" marker-end="url(#arr)"/><path d="M132.2 109.8 L108.5 133.5" marker-end="url(#arr)"/><path d="M100.0 153.0 L100.0 170.0" marker-end="url(#arr)"/><path d="M100.0 193.0 L100.0 210.0" marker-end="url(#arr)"/><path d="M100.0 233.0 L100.0 250.0" marker-end="url(#arr)"/><path d="M111 182 H185 V62 H112" marker-end="url(#arr)"/><path d="M89 222 H22 V142 H88" marker-end="url(#arr)"/></g><circle cx="100" cy="22" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="26" text-anchor="middle" font-size="10">1</text><circle cx="100" cy="62" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="66" text-anchor="middle" font-size="10">2</text><circle cx="60" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="60" y="106" text-anchor="middle" font-size="10">3</text><circle cx="140" cy="102" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="140" y="106" text-anchor="middle" font-size="10">4</text><circle cx="100" cy="142" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="146" text-anchor="middle" font-size="10">5</text><circle cx="100" cy="182" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="186" text-anchor="middle" font-size="10">6</text><circle cx="100" cy="222" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="226" text-anchor="middle" font-size="10">7</text><circle cx="100" cy="262" r="11" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.8"/><text x="100" y="266" text-anchor="middle" font-size="10">8</text></svg></figure>
+    <details><summary>Answer</summary><div class="ans"><p>n = 8, e = 10 (1→2, 2→3, 2→4, 3→5, 4→5, 5→6, 6→2, 6→7, 7→8, 7→5). V = 10 − 8 + 2 = 4. Decision nodes: 2, 6, 7 → 3 + 1 = 4.</p><p class="final">V(g) = 4</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q40</span><span class="tag">V(g) from code</span>
+<pre><span class="k">int</span> f(<span class="k">int</span> a[], <span class="k">int</span> n) {
+  <span class="k">int</span> s = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++) {
+    <span class="k">if</span> (a[i] &gt; <span class="n">0</span>) s += a[i];
+    <span class="k">else if</span> (a[i] == <span class="n">-1</span>) <span class="k">break</span>;
+  }
+  <span class="k">while</span> (s &gt; <span class="n">1000</span>) s /= <span class="n">2</span>;
+  <span class="k">return</span> s;
+}</pre>
+    <p>Compute V(f), give its risk band and its bad fix probability.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Binary decisions: for, if, else if, while = 4 → V = 5. Band 5–10: well-structured and stable, low risk. Bad fix probability (1–10): 5%.</p><p class="final">V(f) = 5</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q41</span><span class="tag">risk bands</span>
+    <p>Give the type, risk and (where listed) bad fix probability for CC = 3, 15, 25, 60.</p>
+    <details><summary>Answer</summary><div class="ans"><p>3: simple, low, 5% · 15: more complex, moderate · 25: complex, high risk, 20% (20–30 band) · 60: error-prone, untestable, very high risk, 40% (&gt; 50).</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q42</span><span class="tag">quick fire</span>
+    <p>(a) Split <code>x = y + 5;</code> into Halstead operands and operators. (b) What three things make up the Maintainability Index? (c) Name two signs of a procedure with high information flow. (d) How do defects grow with size?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Operands: x, y, 5. Operators: =, +, ; (b) LOC, Halstead's metrics, cyclomatic complexity. (c) Any two: more than one function, a choke point, excessive functional complexity, needs redesign or extensive testing (lack of cohesion). (d) Roughly linearly.</p></div></details>
+  </div>
+  </div>
+
+  <div class="pgroup"><h3>I · Size and function points <span class="prio">formula</span></h3>
+  <div class="q"><span class="qn">Q43</span><span class="tag">LOC</span>
+    <p>A file has 400 physical lines: 60 blank and 90 comment lines. Compute NCLOC, CLOC, LOC and comment density.</p>
+    <details><summary>Answer</summary><div class="ans"><p>NCLOC = 400 − 60 − 90 = 250 · CLOC = 90 · LOC = NCLOC + CLOC = 340 · density = 90 / 340 = 0.265.</p><p class="final">26.5% comments</p><div class="trap"><p>Blank lines are in neither NCLOC nor CLOC, so LOC = 340, not 400.</p></div></div></details>
+  </div>
+  <div class="q"><span class="qn">Q44</span><span class="tag">function points</span>
+    <p>A system has 4 average inputs, 6 outputs (2 complex, 4 average), 3 simple inquiries, 1 average external file and 2 average internal files. All 14 technical factors are 3, except performance = 5 and multiple sites = 0. Compute UFC, TCF and FP.</p>
+    <details><summary>Answer</summary><div class="ans"><p>UFC = 4·4 + (2·7 + 4·5) + 3·3 + 1·10 + 2·7 = 16 + 34 + 9 + 10 + 14 = 83.<br>ΣF = 12·3 + 5 + 0 = 41 → TCF = 0.65 + 0.41 = 1.06.<br>FP = 83 × 1.06 = 87.98.</p><p class="final">FP ≈ 88</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q45</span><span class="tag">quick fire</span>
+    <p>(a) The range of TCF? (b) Which ΣF gives TCF = 1? (c) TCF when every factor is average? (d) Modules M1 = 120 and M2 = 80 share 20 elements. Size of M1 ∪ M2? (e) Why can size alone not measure effort? (f) Is length of two disjoint modules the sum?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 0.65–1.35 · (b) 35 · (c) 0.65 + 0.42 = 1.07 · (d) 120 + 80 − 20 = 180 · (e) it ignores redundancy and complexity · (f) no, length is the maximum; size is the sum.</p></div></details>
+  </div>
+  </div>
+
+  <div class="pgroup"><h3>J · Test metrics <span class="prio">formula</span></h3>
+  <div class="q"><span class="qn">Q46</span><span class="tag">number of test cases</span>
+    <p>Budget $2M, 5% for test preparation, $200 and 3 hours per test case, 20 weeks of 40 hours, 4 staff. How many test cases?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Cost: 2,000,000 × 0.05 / 200 = 500. Time: 20 × 40 × 4 / 3 = 1,066. N = min(500, 1,066).</p><p class="final">N = 500 (budget is the limit)</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q47</span><span class="tag">coverage</span>
+    <p>Use the grade program (S1 read score; D1 score ≥ 90 → S3 “A”; else D2 score ≥ 50 → S5 “Pass”, else S6 “Fail”; S7 print). The only test is score = 40. Compute statement and branch coverage. What is the fewest number of extra tests that gives 100% on both?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Path: S1, D1-F, D2-F, S6, S7 → 5/7 statements = 71.4%; branches D1-F, D2-F → 2/4 = 50%. S3 and S5 are on different paths, so one test cannot reach both. You need <b>two</b> more tests (e.g. 95 and 70) for 100%.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q48</span><span class="tag">rates</span>
+    <p>400 test cases: 310 pass, 60 fail, the rest could not run. 18 of 24 components were tested. Compute the pass, failure and pending rates and component coverage.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Pass 310/400 = 77.5% · fail 60/400 = 15% · pending 30/400 = 7.5% · component coverage 18/24 = 75%.</p></div></details>
+  </div>
+  </div>
+
+  <div class="pgroup"><h3>K · Detecting smells</h3>
+  <div class="q"><span class="qn">Q49</span><span class="tag">God Class</span>
+    <p>Assume FEW = 3, VERY HIGH (WMC) = 47, ONE THIRD = 0.33. Class P: ATFD = 8, WMC = 52, TCC = 0.25. Class Q: ATFD = 8, WMC = 52, TCC = 0.50. Which is a God Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>P: 8 &gt; 3, 52 ≥ 47, 0.25 &lt; 0.33 → all true → <b>God Class</b>. Q: TCC 0.50 is not &lt; 0.33 → not a God Class (it is cohesive). All three conditions are joined by AND.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q50</span><span class="tag">Feature Envy</span>
+    <p>A method reads 2 attributes of its own class and 9 attributes from 2 other classes. FEW = 3, ONE THIRD = 0.33. Compute ATFD, LAA, FDP. Is it Feature Envy? Which refactoring fixes it?</p>
+    <details><summary>Answer</summary><div class="ans"><p>ATFD = 9 &gt; 3 ✓ · LAA = 2 / (2 + 9) = 0.18 &lt; 0.33 ✓ · FDP = 2 ≤ 3 ✓ → <b>Feature Envy</b>. Fix: Move Method to the class whose data it uses most.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q51</span><span class="tag">Data Class</span>
+    <p>WOC = 0.2, NOPA = 4, NOAM = 6, WMC = 10. Assume FEW = 3, HIGH (WMC) = 31. Is it a Data Class?</p>
+    <details><summary>Answer</summary><div class="ans"><p>WOC 0.2 &lt; 0.33 ✓ AND (NOPA + NOAM = 10 &gt; 3 ✓ AND WMC 10 &lt; 31 ✓) → <b>Data Class</b>. One branch of the OR is enough.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q52</span><span class="tag">recall · precision</span>
+    <p>A system has 20 real Large Classes. A tool reports 30 classes, and 12 of them are real Large Classes. Compute recall and precision.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Recall = 12 / 20 = 60% · Precision = 12 / 30 = 40%. 18 reports are false positives.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q53</span><span class="tag">quick fire</span>
+    <p>(a) Shotgun Surgery is about which coupling direction, and which two metrics? (b) What does CC mean in Shotgun Surgery? (c) Name the three ways a child “uses the parent's bequest”. (d) Which smell uses NAS and PNAS? (e) Brain Method uses which four metrics?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) Afferent (incoming): CM and CC · (b) Changing Classes · (c) calls a protected parent method, accesses a protected parent attribute, overrides or specializes a parent method · (d) Tradition Breaker · (e) LOC, CYCLO, MAXNESTING, NOAV.</p></div></details>
+  </div>
+  </div>
+
+  <div class="pgroup"><h3>L · Structure and external quality</h3>
+  <div class="q"><span class="qn">Q54</span><span class="tag">structure properties</span>
+    <p>(a) Disjoint modules with complexity 7 and 5: system complexity? (b) Their lengths are 7 and 5: system length? (c) Merging modules with coupling 4 and 6: what can you say? (d) Merging unrelated modules with cohesion 0.6 and 0.4? (e) Which property says cohesion must be in [0, 1]?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 12 (sum) · (b) 7 (max) · (c) new coupling ≤ 10 (= 10 if disjoint and unlinked) · (d) ≤ 0.6 · (e) nonnegativity and normalization.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q55</span><span class="tag">McCall</span>
+    <p>Completeness checklist answers: requirements 5 of 6 yes, design 6 of 8, implementation 7 of 8. Traceability = 0.9, consistency = 0.7. Compute completeness and correctness.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Completeness = (5/6 + 6/8 + 7/8) / 3 = (0.833 + 0.75 + 0.875) / 3 = 0.819. Correctness = (0.819 + 0.9 + 0.7) / 3 = 0.806.</p><p class="final">0.819 · 0.806</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q56</span><span class="tag">defects · maintenance</span>
+    <p>(a) 45 known defects in 30 KLOC: defect density? Why is it not a defect rate? (b) Classify: port to a new OS · fix a crash · restructure code to make it clearer · change code to make future changes easier.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) 1.5 defects/KLOC. A rate is per unit of time, not size. (b) adaptive · corrective · perfective · preventive.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q57</span><span class="tag">ISO 25010</span>
+    <p>Which characteristic owns: co-existence · non-repudiation · learnability · fault tolerance · installability · analysability · capacity? Which two were added as separate characteristics? Name the three usability measures in Hornbaek's study.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Compatibility · security · usability · reliability · portability · maintainability · performance efficiency. Added: compatibility and security. Effectiveness, efficiency, satisfaction.</p></div></details>
+  </div>
+  </div>
+
+  <div class="pgroup"><h3>M · Validation, proposing, data, LLMs</h3>
+  <div class="q"><span class="qn">Q58</span><span class="tag">validation type</span>
+    <p>Theoretical or empirical? (a) Prove the metric meets Weyuker's properties. (b) Correlate the metric with defects in 10 projects. (c) Check the scale type. (d) Check that the data can be collected with a tool.</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) theoretical · (b) empirical · (c) theoretical · (d) empirical (feasibility)</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q59</span><span class="tag">propose a metric</span>
+    <p>Write Westfall's objective statement for NAC, and the hypotheses to validate NAC against fault-proneness.</p>
+    <details><summary>Answer</summary><div class="ans"><p>To <b>evaluate</b> the <b>inheritance exposure</b> of a <b>class</b> in order to <b>understand potential influence from its ancestors</b>.<br><b>H0</b>: NAC is not correlated with the number of faults in a class. <b>H1</b>: NAC is correlated with the number of faults in a class.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q60</span><span class="tag">Kitchenham</span>
+    <p>A team computes WMC using CC for some methods and LOC for others. Which Kitchenham property fails? Name the other three.</p>
+    <details><summary>Answer</summary><div class="ans"><p>Equivalence of units fails. Others: distinguishability, representation condition, possible equal values.</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q61</span><span class="tag">good data</span>
+    <p>Which property is broken? (a) Effort is recorded in whole hours when minutes are needed. (b) Two testers count the same defects differently. (c) Defects are counted with a different rule than the metric defines. (d) Records have no date. (e) Weekly time sheets, effort per phase, and average effort per developer are which kind of data?</p>
+    <details><summary>Answer</summary><div class="ans"><p>(a) precise · (b) consistent · (c) correct · (d) time-stamped · (e) raw · refined · indirect</p></div></details>
+  </div>
+  <div class="q"><span class="qn">Q62</span><span class="tag">LLMs</span>
+    <p>An LLM rates one class's readability five times: 7, 9, 3, 8, 8. What do you report and why? Should an LLM compute WMC?</p>
+    <details><summary>Answer</summary><div class="ans"><p>Treat ratings as ordinal: report the <b>median = 8</b> (sorted 3, 7, 8, 8, 9) and the spread (3 to 9), not the mean 7. Record model, version, date and the prompt. WMC has a clear formula, so use a software tool, not an LLM.</p></div></details>
+  </div>
+  </div>
 </section>
 </main>
 
 <footer class="footer">
-    <p class="footer-text">KFUPM SWE 539 notes by Ahmed Abualrob · based on Fenton &amp; Bieman, Chidamber &amp; Kemerer, Li, Fowler and Martin</p>
+    <p class="footer-text">KFUPM SWE 539 notes by Ahmed Abualrob · based on Fenton &amp; Bieman, Chidamber &amp; Kemerer, Li, Fowler, Martin, Lanza &amp; Marinescu, Laird &amp; Brennan, Westfall, Kitchenham et al. and Alshayeb et al.</p>
   </footer>
 </div>
 
@@ -2271,7 +3139,43 @@ details[open] summary::before{content:"−"}
     ["Theory","GQM goal template","Analyze ⟨object⟩ for the purpose of ⟨purpose⟩ with respect to ⟨quality focus⟩ from the view of ⟨perspective⟩ in the context of ⟨context⟩","A metric that answers no question is dropped."],
     ["Theory","CMMI levels","1 Initial · 2 Managed · 3 Defined · 4 Quantitatively managed · 5 Optimizing","Level 2: 7 process areas, 15 goals."],
     ["Theory","Four validity threats","Conclusion (statistics) · Construct (right measure) · Internal (cause) · External (generalize)","Students instead of professionals → external."],
-    ["Theory","Experiment vs case study","Experiment: high control, high replication, low replication cost · Case study: the opposite","Retrospective → survey or case study. Experiment samples OVER, case study FROM."]
+    ["Theory","Experiment vs case study","Experiment: high control, high replication, low replication cost · Case study: the opposite","Retrospective → survey or case study. Experiment samples OVER, case study FROM."],
+    ["Stability","Class stability (CSM)","Σ of 8 property stabilities / 8","Each = unchanged / max possible change from version i. Additions ignored."],
+    ["Stability","8 CSM properties","Class access-level · interface name · inherited class · variable · variable access-level · method signature · method access-level · method body","Unchanged = not modified and not deleted."],
+    ["Stability","Method body unchanged when…","Same number of lines AND same contents","Any line change → body changed."],
+    ["Stability","Earlier stability views","CII: % LOC changed · Grosser: interface unchanged · Daniel: NOM unchanged","CSM covers 8 properties instead."],
+    ["Complexity","Cyclomatic complexity","V(g) = e − n + 2 = bd + 1","= linearly independent paths = minimum tests to run every statement."],
+    ["Complexity","CC risk bands","1–4 simple · 5–10 stable · 11–20 moderate · 21–50 high · > 50 untestable","Bad fix: 1–10 → 5% · 20–30 → 20% · > 50 → 40% · ~100 → 60%."],
+    ["Complexity","Halstead tokens","Operands = tokens with a value (variables, constants, strings) · operators = everything else","No formulas required here."],
+    ["Complexity","Maintainability Index","Composite of LOC + Halstead + cyclomatic complexity","Shows whether a change improves or reduces maintainability."],
+    ["Complexity","Information flow","Fan-in, fan-out and length","High flow → lack of cohesion → choke point, redesign or test more."],
+    ["Size","Valid size properties","Nonnegativity · null value · additivity","size(M1 ∪ M2) = M1 + M2 − M1 ∩ M2."],
+    ["Size","LOC and comment density","LOC = NCLOC + CLOC · density = CLOC / LOC","Blank lines are in neither."],
+    ["Size","FP weights (S/A/C)","Input 3/4/6 · Output 4/5/7 · Inquiry 3/4/6 · Ext file 7/10/15 · Int file 5/7/10","15 varieties = 5 types × 3 levels."],
+    ["Size","TCF and FP","TCF = 0.65 + 0.01 ΣFᵢ · FP = UFC × TCF","14 factors, 0–5 each → TCF 0.65–1.35."],
+    ["Size","Spelling checker FP","UFC 63 (complex dictionary + 1 report) × TCF 0.93 = 59","All average → UFC 58."],
+    ["Size","Length vs size","Disjoint modules: length = max, size = sum","Height is length; mass is size."],
+    ["Testing","Number of test cases","min(time × staff / time per test, budget / cost per test)","$4M ×10% / $250 = 1,600 vs 25×40×5/4 = 1,250 → 1,250."],
+    ["Testing","Statement vs branch coverage","Sₜ / Sₚ · n_bt / n_b","100% branch needs every T and F edge."],
+    ["Testing","Pass, fail, pending rates","count / total test cases","Pending = could not run or not verified."],
+    ["Detection","God Class","ATFD > FEW AND WMC ≥ VERY HIGH AND TCC < ONE THIRD","Foreign data, very complex, low cohesion."],
+    ["Detection","Data Class","WOC < ⅓ AND ((NOPA+NOAM > FEW AND WMC < HIGH) OR (NOPA+NOAM > MANY AND WMC < VERY HIGH))","Reveals data, not services."],
+    ["Detection","Feature Envy","ATFD > FEW AND LAA < ⅓ AND FDP ≤ FEW","Fix: Move Method."],
+    ["Detection","Shotgun Surgery","CM > Short Memory Cap AND CC > MANY","Afferent coupling; CC = changing classes."],
+    ["Detection","Brain Method","LOC > HIGH/2 AND CYCLO ≥ HIGH AND MAXNESTING ≥ SEVERAL AND NOAV > MANY","Long, branchy, deep, many variables."],
+    ["Detection","Brain Class","(BM > 1 AND LOC ≥ VH) OR (BM = 1 AND LOC ≥ 2VH AND WMC ≥ 2VH), AND WMC ≥ VH AND TCC < ½","BM = Brain Methods."],
+    ["Detection","Refused Parent Bequest","((NProtM > FEW AND BUR < ⅓) OR BOvR < ⅓) AND ((AMW > AVG OR WMC > AVG) AND NOM > AVG)","Ignores bequest, and is not tiny."],
+    ["Detection","Intensive Coupling","((CINT > SMC AND CDISP < ½) OR (CINT > FEW AND CDISP < ¼)) AND MAXNESTING > SHALLOW","Many calls to few classes."],
+    ["Detection","Recall vs precision","Recall = found true / all true · Precision = found true / all reported","Maven Large Class: 70% / 37%."],
+    ["Quality","Defect density","Known defects / size","Not a rate (per time). Known vs latent defects."],
+    ["Quality","ISO 25010: 8 characteristics","Functional suitability · performance efficiency · compatibility · usability · reliability · security · maintainability · portability","Compatibility and security were added."],
+    ["Quality","McCall uses","Operation (usability, integrity, efficiency, correctness, reliability) · Revision (maintainability, testability, flexibility) · Transition (reusability, portability, interoperability)","11 factors, 23 criteria, 41 metrics."],
+    ["Quality","Maintenance types","Corrective (faults) · adaptive (environment) · perfective (clarify structure) · preventive (maintainability)","MTTR = mean time to repair."],
+    ["Quality","Usability measures","Effectiveness · efficiency · satisfaction","No internal attribute clearly predicts usability."],
+    ["Theory","Kitchenham properties","Distinguishability · representation condition · equivalence of units · possible equal values","Mixed CC/LOC in WMC breaks equivalence of units."],
+    ["Theory","Westfall's 7 steps","Objective · definitions · model · counting criteria · what is good · reporting · qualifiers","To [evaluate] the [attribute] of the [entity] in order to [goal]."],
+    ["Theory","Good data","Correct · accurate · precise · consistent · time-stamped · repeatable","Raw → refined → indirect."],
+    ["Theory","LLM ratings","Treat as ordinal: median, not mean","Run several times; record model, version, date, prompt."]
   ];
   var KEY="swe539-known",known={};
   try{known=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){known={}}
@@ -2337,4 +3241,52 @@ details[open] summary::before{content:"−"}
 })();
 </script>
 
-</body></html>
+<!-- moved notice: the kit is kept online but points to the new guide -->
+<style>
+#moved{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+#moved.on{opacity:1}
+#moved .mv{width:min(460px,100%);background:#f7f6f3;color:#111214;border-radius:22px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden}
+#moved .mv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,rgba(17,18,20,.18) 0 1px,transparent 1px 10px) bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(17,18,20,.18) 0 1px,transparent 1px 50px) bottom/100% 8px no-repeat}
+#moved .tag{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#c0102b;border:1px solid #c0102b;border-radius:999px;padding:5px 10px}
+#moved h2{font-size:24px;line-height:1.15;letter-spacing:-.03em;margin:14px 0 10px;font-weight:800}
+#moved p{font-size:15px;line-height:1.55;color:#3b3b41;margin:0 0 18px}
+#moved .row{display:flex;flex-wrap:wrap;gap:10px}
+#moved a,#moved button{font:600 15px Inter,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;flex:1 1 auto}
+#moved a{background:#c0102b;color:#fff;border:1px solid #c0102b}
+#moved a:hover{background:#a10d24}
+#moved button{background:transparent;color:#111214;border:1px solid rgba(17,18,20,.25)}
+#moved button:hover{border-color:#111214}
+#moved :focus-visible{outline:2px solid #c0102b;outline-offset:3px}
+#movedBar{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;background:#111214;color:#f7f6f3;font:500 13px Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+#movedBar a{color:#ff8a96;font-weight:600}
+@media (prefers-reduced-motion:reduce){#moved{transition:none}}
+@media print{#moved,#movedBar{display:none!important}}
+</style>
+<div id="moved" role="dialog" aria-modal="true" aria-labelledby="movedT" hidden>
+  <div class="mv">
+    <span class="tag">THIS KIT IS OUTDATED</span>
+    <h2 id="movedT">There is a newer, fuller guide</h2>
+    <p>The SWE 539 Exam Kit is no longer updated. The new <b>Software Metrics Guide</b> has everything here, plus one page per topic, interactive tools, a glossary, a book and a new cheat sheet.</p>
+    <div class="row">
+      <a href="https://ahmadrob.github.io/software-metrics-guide/">Open the new guide →</a>
+      <button type="button" id="movedStay">Use this old kit</button>
+    </div>
+  </div>
+</div>
+<div id="movedBar">Outdated kit · <a href="https://ahmadrob.github.io/software-metrics-guide/">open the new guide</a></div>
+<script>
+(function(){
+  var m=document.getElementById('moved'),bar=document.getElementById('movedBar'),stay=document.getElementById('movedStay'),seen=false;
+  try{seen=sessionStorage.getItem('kit-moved-seen')==='1'}catch(e){}
+  function close(){m.classList.remove('on');setTimeout(function(){m.hidden=true},250);bar.style.display='block';document.documentElement.style.overflow='';try{sessionStorage.setItem('kit-moved-seen','1')}catch(e){}}
+  if(seen){bar.style.display='block';return}
+  m.hidden=false;document.documentElement.style.overflow='hidden';
+  requestAnimationFrame(function(){m.classList.add('on')});
+  setTimeout(function(){m.querySelector('a').focus()},50);
+  stay.onclick=close;
+  m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+})();
+</script>
+</body>
+</html>
