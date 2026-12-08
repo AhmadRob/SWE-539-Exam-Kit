@@ -3245,6 +3245,7 @@ details[open] summary::before{content:"−"}
 <style>
 #moved{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(10,10,10,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
 #moved.on{opacity:1}
+#moved[hidden]{display:none!important}
 #moved .mv{width:min(460px,100%);background:#f7f6f3;color:#111214;border-radius:22px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden}
 #moved .mv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,rgba(17,18,20,.18) 0 1px,transparent 1px 10px) bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(17,18,20,.18) 0 1px,transparent 1px 50px) bottom/100% 8px no-repeat}
 #moved .tag{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#c0102b;border:1px solid #c0102b;border-radius:999px;padding:5px 10px}
